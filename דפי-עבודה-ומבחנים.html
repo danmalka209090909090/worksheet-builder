@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>דפי עבודה ומבחנים</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Hebrew worksheet and test builder for sixth grade. Pick topics, number of questions and difficulty, edit the questions, and print a page with an answer sheet and a second version. Marigold desk with a white printed page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc93c,#211d38);--ink:light-dark(#1f1a3d,#f6f0ff);--card:light-dark(#fffdf7,#2e2950);--line:light-dark(#1f1a3d33,#ffffff33);--acc:light-dark(#c2255c,#ff8fb4);--onacc:light-dark(#fff,#211d38);--soft:light-dark(#fff0c2,#3b3563)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{max-width:1280px;margin:auto;padding:0 20px}
+header{padding-top:24px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font-size:34px;line-height:1.05;font-weight:700;margin:0;margin-inline-end:auto}
+h2{font-size:20px;margin:0 0 12px}
+main{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:48px}
+.panel{background:var(--card);border-radius:14px;padding:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+button:hover{background:var(--soft)}
+button.main{background:var(--acc);color:var(--onacc);border-color:transparent;font-weight:700}
+button.main:hover{filter:brightness(1.1)}
+button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:76px;resize:vertical;display:block}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+details{border-top:1.5px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+summary b{color:var(--acc)}
+.topic{display:flex;align-items:center;gap:8px;padding:3px 0}
+.topic span{flex:1}
+.topic input{width:52px;text-align:center;padding:4px}
+.topic button{width:44px;padding:0;font-size:20px}
+.make{width:100%;font-size:18px;margin-top:14px;min-height:52px}
+.bar{margin-bottom:12px}
+.bar select{width:auto}
+.push{margin-inline-start:auto}
+.note{font-size:14px;margin:8px 0}
+.sheet{background:#fff;color:#111;color-scheme:light;font:16px/1.6 Rubik,Arial,sans-serif;padding:clamp(20px,5vw,52px);box-shadow:0 10px 0 #0002}
+.sheet h3{font-size:26px;line-height:1.2;text-align:center;margin:0 0 14px}
+.who{display:flex;flex-wrap:wrap;gap:8px 24px;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:14px}
+.who span{flex:1 1 130px;display:flex;gap:6px;white-space:nowrap}
+.who span i{flex:1;border-bottom:1px solid #777}
+.text{white-space:pre-wrap;border:1px solid #999;padding:12px 16px;margin-bottom:18px}
+.q{display:grid;grid-template-columns:30px minmax(0,1fr);break-inside:avoid;margin-bottom:18px}
+.q>b{font-size:17px}
+.qt{white-space:pre-wrap}
+.pts{font-size:13px;color:#444;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin-top:6px}
+.lines i{display:block;height:32px;border-bottom:1px solid #aaa}
+.gap{height:88px}
+.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.acts button{background:#f3f0e6;color:#222;border:0;min-height:44px;font-size:14px;padding:2px 11px}
+.acts button:hover{background:#ffdf85}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.86em;margin:0 3px}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid}
+.key td,.key th{border-bottom:1px solid #bbb;padding:7px;text-align:start}
+.key table{width:100%;border-collapse:collapse}
+.empty{text-align:center;padding:60px 16px}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:90vh;overflow:auto;padding:22px}
+dialog::backdrop{background:#120e2899}
+.item{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.item span{flex:1;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:20px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#1f1a3d;color:#fff;padding:12px 18px;border-radius:12px;z-index:9;border:1px solid #fff5}
+#toast:empty{display:none}
+#print{display:none}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+@page{size:A4;margin:15mm}
+@media print{
+ body{background:#fff}header,main,dialog,#toast{display:none!important}#print{display:block}
+ .sheet{padding:0;box-shadow:none;font-size:12.5pt}.sheet+.sheet{break-before:page}
+ .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.key tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>דפי עבודה ומבחנים</h1>
+ <button id="openBank">השאלות שלי</button>
+ <button id="openSaved">דפים שמורים</button>
+</header>
+<main>
+ <section class="panel" id="form">
+  <h2>מה מכינים?</h2>
+  <div class="two">
+   <label>סוג<select id="kind"><option value="ws">דף עבודה</option><option value="test">מבחן</option></select></label>
+   <label>רמת קושי<select id="level"><option value="1">קלה</option><option value="2" selected>בינונית</option><option value="3">מאתגרת</option><option value="0">מעורבת</option></select></label>
+   <label>סוג השאלות<select id="style"><option value="mix">מעורב</option><option value="open">פתוחות</option><option value="choice">אמריקאיות</option></select></label>
+   <label>מקום לתשובה<select id="space"><option value="gap">רווח ריק</option><option value="lines">שורות</option><option value="none">ללא</option></select></label>
+  </div>
+  <label>כותרת<input id="title" placeholder="למשל: מבחן בשברים"></label>
+  <label>הוראות לתלמידים<input id="instr" value="קראו כל שאלה בעיון והציגו את דרך הפתרון."></label>
+  <details><summary>קטע קריאה בראש הדף</summary><textarea id="text" aria-label="קטע קריאה" placeholder="אפשר להדביק כאן קטע, והוא יופיע לפני השאלות"></textarea></details>
+  <div id="topics"></div>
+  <button class="main make" id="make">הכנת הדף</button>
+ </section>
+ <section>
+  <div class="row bar">
+   <div class="row" id="tabs"></div>
+   <button id="undo">ביטול פעולה</button>
+   <button id="save" class="push">שמירה</button>
+   <select id="what" aria-label="מה להדפיס"><option value="all">הכול</option><option value="papers">רק לתלמידים</option><option value="keys">רק תשובות</option></select>
+   <button id="doPrint" class="main">הדפסה</button>
+  </div>
+  <p class="note" id="info" role="status"></p>
+  <div id="paper"></div>
+ </section>
+</main>
+
+<dialog id="edit"><form method="dialog">
+ <h2>עריכת שאלה</h2>
+ <label>השאלה<textarea id="eq"></textarea></label>
+ <label>התשובה הנכונה<input id="ea"></label>
+ <label>תשובות שגויות, אחת בכל שורה (ריק = שאלה פתוחה)<textarea id="ew"></textarea></label>
+ <label id="eptsL">נקודות<input id="ep" type="number" min="0" max="100"></label>
+ <div class="row"><button class="main" value="ok">עדכון</button><button value="no" formnovalidate>ביטול</button></div>
+</form></dialog>
+
+<dialog id="bank">
+ <div class="row"><h2>השאלות שלי</h2><button class="push" data-close>סגירה</button></div>
+ <label>נושא<input id="bt" list="btl" placeholder="למשל: תנ״ך, פרק א"></label><datalist id="btl"></datalist>
+ <label>שאלות, אחת בכל שורה<textarea id="bq" rows="6" placeholder="שאלה | תשובה נכונה | תשובה שגויה | תשובה שגויה"></textarea></label>
+ <p class="note">מפרידים בקו | בין השאלה לתשובה. בלי תשובות שגויות, השאלה תהיה פתוחה.</p>
+ <button class="main" id="badd">הוספה למאגר</button>
+ <div id="blist" style="margin-top:16px"></div>
+ <h2 style="margin-top:20px">גיבוי</h2>
+ <p class="note">הכול נשמר בדפדפן הזה בלבד. קובץ גיבוי מאפשר לעבור למחשב אחר.</p>
+ <div class="row"><button id="exp">הורדת גיבוי</button><label style="margin:0">טעינת גיבוי<input type="file" id="imp" accept=".json"></label></div>
+</dialog>
+
+<dialog id="saved"><div class="row"><h2>דפים שמורים</h2><button class="push" data-close>סגירה</button></div><div id="slist"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="print"></div>
+
+<script id="data">
+// ---- question engine: every generator returns {q, a, w:[wrong answers]} ----
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a, N=x=>String(+x.toFixed(6));
+// fraction as reduced mixed number
+const F=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;const w=Math.floor(n/d),r=n%d;return r?(w?w+' ':'')+r+'/'+d:String(w)};
+const near=(x,u='')=>{const s=/\.\d/.test(N(x))?Math.pow(10,-(N(x).split('.')[1].length)):(x>=100&&x%10===0?10:1);return[1,-1,2,-2,3,5].map(k=>x+k*s).filter(v=>v>0).map(v=>N(v)+u)};
+const num=(q,x,wr=[],u='')=>({q,a:N(x)+u,w:[...wr.filter(v=>v>0).map(v=>N(v)+u),...near(x,u)]});
+const frac=(q,n,d,wr=[])=>({q,a:F(n,d),w:[...wr.filter(f=>f[0]>0&&f[1]>0).map(f=>F(...f)),F(n+1,d),F(n+2,d),F(n,d+1),F(n+3,d)]});
+const GEN={
+fadd:l=>{
+ let d=pick([4,5,6,8,9,10,12]),e=l==1?d:pick([2,3,4,5,6,8,10]);
+ if(l==1&&R(0,1)){d=pick([2,3,4,5,6]);e=d*2}
+ while(l>1&&e==d)e=pick([2,3,4,5,6,8,10]);
+ let a=R(1,d-1),b=R(1,e-1),A=l==3?R(2,5):0,B=l==3?R(1,2):0,n=A*d+a,m=B*e+b,plus=R(0,1);
+ if(!plus&&n*e<=m*d){[n,m,d,e]=[m,n,e,d]}
+ if(!plus&&n*e==m*d)plus=1;
+ const sh=(n,d)=>{const w=Math.floor(n/d);return(w?w+' ':'')+(n%d)+'/'+d};
+ return frac(`פתרו: ${sh(n,d)} ${plus?'+':'−'} ${sh(m,e)} =`,plus?n*e+m*d:n*e-m*d,d*e,plus?[[n+m,d+e],[n+m,Math.max(d,e)]]:[[n*e+m*d,d*e]]);
+},
+fmul:l=>{
+ let d=R(3,9),a=R(1,d-1),e=R(2,8),b=R(1,e-1);
+ if(l==1){const k=R(2,9);return frac(`פתרו: ${a}/${d} × ${k} =`,a*k,d,[[a,d*k],[a+k,d]])}
+ if(l==2)return frac(`פתרו: ${a}/${d} × ${b}/${e} =`,a*b,d*e,[[a*e,d*b],[a+b,d+e]]);
+ if(R(0,1))return frac(`פתרו: ${a}/${d} : ${b}/${e} =`,a*e,d*b,[[a*b,d*e],[d*b,a*e]]);
+ const A=R(1,3);return frac(`פתרו: ${A} ${a}/${d} × ${b}/${e} =`,(A*d+a)*b,d*e,[[a*b,d*e],[A*d*e+a*b,d*e]]);
+},
+dec:l=>{
+ if(l==1){let a=R(105,980),b=R(12,99)*10;if(a<b)[a,b]=[b,a];return R(0,1)?num(`פתרו: ${N(a/100)} + ${N(b/100)} =`,(a+b)/100,[(a+b/10)/100]):a==b?GEN.dec(1):num(`פתרו: ${N(a/100)} − ${N(b/100)} =`,(a-b)/100,[(a+b)/100])}
+ if(l==2){const a=R(12,98),b=R(2,9);return R(0,1)?num(`פתרו: ${N(a/10)} × ${b} =`,a*b/10,[a*b,a*b/100]):num(`פתרו: ${N(a/10)} × ${N(b/10)} =`,a*b/100,[a*b/10,a*b/1000])}
+ const b=R(2,9),c=R(12,60);return num(`פתרו: ${N(b*c/100)} : ${N(b/10)} =`,c/10,[c,c/100]);
+},
+pct:l=>{
+ const p=pick(l==1?[10,20,25,50]:[15,20,25,30,40,60,75]),n=R(2,20)*20;
+ if(l==1)return num(`כמה הם ${p}% מתוך ${n}?`,p*n/100,[n-p*n/100,n/p]);
+ if(l==2){const t=pick(['חולצה','תיק','כדורסל','ספר','משחק קופסה']);return num(`המחיר של ${t} היה ${n} שקלים. ביום המבצע הייתה הנחה של ${p}%. מה המחיר אחרי ההנחה?`,n-p*n/100,[p*n/100,n-p,n+p*n/100],' שקלים')}
+ return R(0,1)?num(`${p}% ממספר מסוים הם ${N(p*n/100)}. מהו המספר?`,n,[p*p*n/10000,p*n/100+p]):{q:`באולם יש ${n} כיסאות, ו-${N(p*n/100)} מהם כחולים. מהו אחוז הכיסאות הכחולים?`,a:p+'%',w:[100-p+'%',p+5+'%',p-5+'%',p+10+'%']};
+},
+ratio:l=>{
+ let a=R(1,7),b=R(2,9);while(gcd(a,b)>1||a==b)b=R(2,9);const k=R(2,9);
+ if(l==1)return{q:`צמצמו את היחס ${a*k}:${b*k} ככל האפשר.`,a:`${a}:${b}`,w:[`${b}:${a}`,`${a+1}:${b}`,`${a}:${b+1}`,`${a+1}:${b+1}`].filter(s=>{const[x,y]=s.split(':').map(Number);return x*b!=y*a})};
+ if(l==2)return num(`בסלסלה יש תפוחים ואגסים ביחס של ${a}:${b} (תפוחים לאגסים). בסך הכול יש ${(a+b)*k} פירות. כמה תפוחים יש?`,a*k,[b*k,(a+b)*k-a]);
+ if(a>b)[a,b]=[b,a];return num(`היחס בין מספר הבנים למספר הבנות בחוג הוא ${a}:${b}. בחוג יש ${(b-a)*k} בנות יותר מבנים. כמה ילדים יש בחוג בסך הכול?`,(a+b)*k,[b*k,a*k]);
+},
+avg:l=>{
+ const n=l==1?3:l==2?5:4,m=R(6,l==1?15:40),v=[];let s=0;
+ for(let i=0;i<n-1;i++){const x=m+R(-4,4);v.push(x);s+=x}const z=n*m-s;if(z<1||z>100)return GEN.avg(l);v.push(z);
+ if(l<3)return num(`חשבו את הממוצע של המספרים: ${v.join(', ')}.`,m,[n*m]);
+ return num(`הממוצע של ארבעה מספרים הוא ${m}. שלושה מהם הם ${v.slice(0,3).join(', ')}. מהו המספר הרביעי?`,z,[m,4*m-z]);
+},
+order:l=>{
+ const a=R(3,20),b=R(2,9),c=R(2,9);
+ if(l==1)return num(`פתרו: ${a} + ${b} × ${c} =`,a+b*c,[(a+b)*c]);
+ if(l==2){const d=R(2,Math.min(15,(a+b)*c-1));return num(`פתרו: (${a} + ${b}) × ${c} − ${d} =`,(a+b)*c-d,[a+b*c-d])}
+ const e=R(2,8),f=R(2,8),x=R(3,9),y=x+R(2,8);return num(`פתרו: ${b} × (${y} − ${x}) + ${e*f} : ${e} =`,b*(y-x)+f,[b*y-x+f,(b*(y-x)+e*f)/e].filter(Number.isInteger));
+},
+geo:l=>{
+ const a=R(3,15),b=R(3,12),c=R(2,9);
+ if(l==1)return R(0,1)?num(`אורך מלבן הוא ${a} ס"מ ורוחבו ${b} ס"מ. מה שטח המלבן?`,a*b,[2*(a+b),a+b],' סמ"ר'):num(`אורך מלבן הוא ${a} ס"מ ורוחבו ${b} ס"מ. מה היקף המלבן?`,2*(a+b),[a*b,a+b],' ס"מ');
+ if(l==2)return R(0,1)?num(`אורך הצלע במשולש הוא ${a*2} ס"מ, והגובה לצלע זו הוא ${b} ס"מ. מה שטח המשולש?`,a*b,[2*a*b,2*a+b],' סמ"ר'):num(`אורך הצלע במקבילית הוא ${a} ס"מ, והגובה לצלע זו הוא ${b} ס"מ. מה שטח המקבילית?`,a*b,[a*b/2,2*(a+b)],' סמ"ר');
+ return R(0,1)?num(`ממדי תיבה הם ${a} ס"מ, ${b} ס"מ ו-${c} ס"מ. מה נפח התיבה?`,a*b*c,[a+b+c,2*(a*b+b*c+a*c)],' סמ"ק'):num(`רדיוס של עיגול הוא ${c} ס"מ. מה שטח העיגול? (השתמשו ב-3.14 כערך של פאי)`,3.14*c*c,[2*3.14*c,3.14*c],' סמ"ר');
+},
+word:l=>{
+ const a=R(3,9),b=R(4,12),c=R(2,8);
+ if(l==1)return num(`${a} מחברות עולות ${a*b} שקלים. כמה יעלו ${a+c} מחברות כאלה?`,(a+c)*b,[a*b+c,c*b],' שקלים');
+ if(l==2){const d=pick([3,4,5,6]),n=R(1,d-1),k=R(3,8);return num(`בשכבה יש ${d*k} תלמידים. ${n}/${d} מהם נוסעים לבית הספר באוטובוס, והשאר מגיעים ברגל. כמה תלמידים מגיעים ברגל?`,(d-n)*k,[n*k,d*k-n])}
+ const v=R(5,9)*10,t=R(2,4),u=R(4,8)*10,s=R(1,3);
+ return R(0,1)?num(`מכונית נסעה ${t} שעות במהירות של ${v} קמ"ש, ועוד ${s==1?'שעה אחת':s+' שעות'} במהירות של ${u} קמ"ש. מה המרחק הכולל שעברה?`,v*t+u*s,[(v+u)*(t+s),v*t],' ק"מ')
+ :num(`בקופה היו ${b*c*10} שקלים. ${1}/${c} מהסכום הוצא על ציוד, ומהסכום שנותר הוצאו ${b*5} שקלים על כיבוד. כמה שקלים נשארו?`,b*c*10-b*10-b*5,[b*c*10-b*5,b*15],' שקלים');
+}};
+// ---- fixed questions: [level, question, answer, wrong, wrong, wrong] ----
+const syn=(l,w,a,...x)=>[l,`איזו מילה קרובה במשמעותה למילה "${w}"?`,a,...x];
+const opp=(l,w,a,...x)=>[l,`מהו ההפך מהמילה "${w}"?`,a,...x];
+const root=(l,w,a,...x)=>[l,`מהו השורש של המילה "${w}"?`,a,...x];
+const PS=['שם עצם','פועל','שם תואר','מילת יחס'];
+const pos=(l,s,w,a)=>[l,`במשפט "${s}", מהו חלק הדיבר של המילה "${w}"?`,a,...PS.filter(x=>x!=a)];
+const conn=(l,s,a,...x)=>[l,`השלימו במילת הקישור המתאימה: ${s}`,a,...x];
+const en=(l,s,a,...x)=>[l,`Complete the sentence: ${s}`,a,...x];
+const heb=(l,w,a,...x)=>[l,`What does the word "${w}" mean in Hebrew?`,a,...x];
+const BANK={
+voc:[syn(1,'עליז','שמח','עייף','כועס','רעב'),syn(1,'מהיר','זריז','כבד','גבוה','שקט'),syn(1,'להביט','להסתכל','להקשיב','לרוץ','לכתוב'),opp(1,'להתחיל','לסיים','לפתוח','להמשיך','לנסות'),opp(1,'אמיץ','פחדן','חזק','חכם','נדיב'),syn(2,'היסוס','התלבטות','שמחה','מהירות','כעס'),syn(2,'מחסור','חוסר','שפע','מחסן','אוצר'),syn(2,'להעניק','לתת','לקחת','לשכוח','לשבור'),opp(2,'צנוע','שחצן','עני','ביישן','עצוב'),opp(2,'נדיר','נפוץ','יקר','עתיק','מיוחד'),syn(3,'תעוזה','אומץ','עצלות','חוכמה','סבלנות'),[3,'מה פירוש הביטוי "לדחות על הסף"?','לסרב מיד','לחכות בדלת','להסכים','לאחר'],opp(3,'ארעי','קבוע','זמני','ישן','רחוק'),opp(3,'להרחיב','לצמצם','להגדיל','לפרוס','להסביר'),syn(3,'עיקש','עקשן','עקום','עייף','רגיש')],
+root:[root(1,'מכתב','כ-ת-ב','מ-כ-ת','ת-ב-ה','כ-ב-ת'),root(1,'שומר','ש-מ-ר','ש-ו-מ','מ-ר-ש','ש-ר-ת'),root(1,'מטבח','ט-ב-ח','מ-ט-ב','ב-ט-ח','מ-ב-ח'),root(1,'לימוד','ל-מ-ד','ל-י-מ','מ-ד-ד','י-ל-ד'),root(2,'תלבושת','ל-ב-ש','ת-ל-ב','ב-ש-ת','ל-ש-ת'),root(2,'מחשב','ח-ש-ב','מ-ח-ש','ש-ח-ב','ח-ב-ש'),root(2,'משמרת','ש-מ-ר','מ-ש-מ','מ-ר-ת','ש-ר-ת'),root(2,'מזכרת','ז-כ-ר','מ-ז-כ','כ-ר-ת','ז-ר-ת'),root(3,'התרגשות','ר-ג-ש','ת-ר-ג','ג-ש-ת','ג-ר-ש'),root(3,'הסתדרות','ס-ד-ר','ס-ת-ד','ד-ר-ת','ס-ר-ד'),root(3,'הצטלמות','צ-ל-ם','צ-ט-ל','ט-ל-ם','ל-מ-ת'),root(3,'תזמורת','ז-מ-ר','ת-ז-מ','מ-ר-ת','ז-ר-ם')],
+pos:[pos(1,'הילדה קוראת ספר','קוראת','פועל'),pos(1,'הכלב הקטן ישן','הקטן','שם תואר'),pos(1,'הספר מונח על השולחן','על','מילת יחס'),pos(1,'אכלתי תפוח בהפסקה','תפוח','שם עצם'),pos(2,'הידידות ביניהם נמשכה שנים','הידידות','שם עצם'),pos(2,'הם הקשיבו לסיפור מרתק','מרתק','שם תואר'),pos(2,'הלכנו אל הים','אל','מילת יחס'),pos(2,'התלמידים התכוננו למבחן','התכוננו','פועל'),pos(3,'האומץ שלה הרשים את כולם','האומץ','שם עצם'),pos(3,'קנינו מתנה בשביל סבתא','בשביל','מילת יחס'),pos(3,'הקיר נצבע אתמול','נצבע','פועל'),pos(3,'שתינו מים צוננים','צוננים','שם תואר')],
+conn:[conn(1,'לא יצאנו לטיול ____ ירד גשם חזק.','כי','אבל','לכן','או'),conn(1,'רציתי לשחק בחוץ, ____ היה כבר חשוך.','אבל','כי','לכן','כדי'),conn(1,'שכחתי את המטרייה בבית, ____ נרטבתי.','לכן','אבל','כי','או'),conn(1,'תרצה תה ____ קפה?','או','כי','לכן','אבל'),conn(2,'____ הגשם, המשחק התקיים כמתוכנן.','למרות','בגלל','לכן','כדי'),conn(2,'התאמנו כל יום ____ לנצח בתחרות.','כדי','למרות','אבל','לכן'),conn(2,'____ הרעש ברחוב, לא הצלחתי להירדם.','בגלל','למרות','כדי','אבל'),conn(3,'____ תתאמני מדי יום, תשתפרי.','אם','אף על פי','אבל','לכן'),conn(3,'____ שהיה עייף, הוא סיים את העבודה.','אף על פי','לכן','כדי','בזכות'),conn(3,'____ העזרה של חבריו, הוא הצליח להשלים את החומר.','בזכות','למרות','אף על פי','כדי')],
+envoc:[heb(1,'kitchen','מטבח','חדר שינה','גינה','מרפסת'),heb(1,'winter','חורף','קיץ','אביב','סתיו'),heb(1,'hungry','רעב','עייף','צמא','כועס'),heb(1,'teacher','מורה','רופא','נהג','טבח'),heb(2,'journey','מסע','עיתון','שכן','משפט'),heb(2,'neighbor','שכן','מספר','חבר ילדות','אח'),heb(2,'dangerous','מסוכן','מעניין','רחוק','רועש'),heb(2,'to choose','לבחור','לסגור','לאבד','לשנות'),heb(3,'environment','סביבה','ממשלה','ניסיון','בידור'),heb(3,'to improve','לשפר','להוכיח','להבטיח','לדמיין'),heb(3,'knowledge','ידע','כוח','ביטחון','חופש'),heb(3,'although','למרות ש','בגלל ש','לכן','גם כן')],
+engr:[en(1,'She ____ to school every day.','goes','go','going','gone'),en(1,'They ____ my friends.','are','is','am','be'),en(1,'I ____ a new bike.','have','has','having','haves'),en(1,'There ____ three books on the table.','are','is','am','be'),en(2,'We ____ a movie yesterday.','watched','watch','watches','watching'),en(2,'Look! The baby ____ now.','is sleeping','sleeps','slept','sleep'),en(2,'He ____ like fish.',"doesn't","don't","isn't","aren't"),en(2,'My house is ____ than your house.','bigger','big','biggest','more big'),en(3,'She ____ to the park last week.','went','goes','go','gone'),en(3,'This is the ____ book in the library.','most interesting','more interesting','interesting','interestingest'),en(3,'____ you visit your grandmother yesterday?','Did','Do','Does','Were'),en(3,'They ____ visit us tomorrow.','will','did','was','were')],
+body:[[1,'איזה איבר מזרים את הדם בגוף?','הלב','הריאות','הקיבה','הכליות'],[1,'באילו איברים נקלט חמצן מהאוויר אל הדם?','בריאות','בכליות','בכבד','בקיבה'],[1,'איזו מערכת מפרקת את המזון שאנו אוכלים?','מערכת העיכול','מערכת הנשימה','מערכת השלד','מערכת העצבים'],[1,'איזה איבר מגן על המוח?','הגולגולת','הצלעות','האגן','עמוד השדרה'],[2,'איזה איבר מסנן פסולת מהדם ומייצר שתן?','הכליה','הלב','הריאה','הקיבה'],[2,'היכן נספגים רוב חומרי המזון אל הדם?','במעי הדק','בפה','בוושט','במעי הגס'],[2,'איזה גז נפלט מהגוף בנשיפה בכמות גדולה יותר מזו שנשאפה?','פחמן דו-חמצני','חמצן','מימן','הליום'],[3,'אילו כלי דם מובילים דם מהלב אל הגוף?','עורקים','ורידים','נימים','עצבים'],[3,'מה תפקידם העיקרי של תאי הדם האדומים?','הובלת חמצן','מלחמה בחיידקים','קרישת הדם','עיכול מזון'],[3,'היכן מתרחש חילוף הגזים בין האוויר לדם?','בנאדיות הריאה','בקנה הנשימה','באף','בסרעפת']],
+energy:[[1,'איזה מקור אנרגיה הוא מתחדש?','אנרגיית השמש','פחם','נפט','גז טבעי'],[1,'מהו מצב הצבירה של קרח?','מוצק','נוזל','גז','תמיסה'],[1,'איזה חומר הוא מוליך חשמל טוב?','נחושת','פלסטיק','גומי','עץ יבש'],[1,'איך נקרא המעבר ממוצק לנוזל?','התכה','התאדות','עיבוי','קיפאון'],[2,'איזו המרת אנרגיה עיקרית מתרחשת במאוורר חשמלי?','חשמלית לתנועה','תנועה לחשמלית','אור לכימית','חום לאור'],[2,'איך נקרא המעבר מגז לנוזל?','עיבוי','התכה','התאדות','קיפאון'],[2,'איזו אנרגיה אגורה במזון?','אנרגיה כימית','אנרגיית קול','אנרגיית אור','אנרגיית תנועה'],[3,'מה קורה לאנרגיית הגובה של כדור בזמן שהוא נופל?','היא קטנה והופכת לאנרגיית תנועה','היא גדלה','היא נעלמת','היא אינה משתנה'],[3,'מה קורה למסה של קוביית קרח כשהיא ניתכת בכלי סגור?','היא אינה משתנה','היא גדלה','היא קטנה','היא מתאפסת'],[3,'איזו המרת אנרגיה מתרחשת בתא סולרי?','אור לחשמל','חשמל לאור','חום לתנועה','תנועה לחשמל']]};
+const SUBJ=[['חשבון',{fadd:'שברים: חיבור וחיסור',fmul:'שברים: כפל וחילוק',dec:'מספרים עשרוניים',pct:'אחוזים',ratio:'יחס',avg:'ממוצע',order:'סדר פעולות החשבון',geo:'שטח, היקף ונפח',word:'בעיות מילוליות'}],['לשון',{voc:'אוצר מילים',root:'שורשים',pos:'חלקי הדיבר',conn:'מילות קישור'}],['אנגלית',{envoc:'Vocabulary',engr:'Grammar'}],['מדעים',{body:'גוף האדם',energy:'חומר ואנרגיה'}]];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+// numbers with operators are set left-to-right, a/b becomes a stacked fraction
+const M=s=>esc(s).replace(/\(*\d(?:[\d+×:=()/%−]|[ ](?=[\d+×:=(−])|[.,](?=\d))*/g,t=>/[+×:=/−]/.test(t)?`<bdi dir="ltr">${t.replace(/(\d+)\/(\d+)/g,'<span class="fr"><i>$1</i><i>$2</i></span>')}</bdi>`:t);
+const FIELDS=['kind','level','style','space','title','instr','text'];
+let mem={};const KEY='dapei-avoda-v1';
+try{mem=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const S=Object.assign({form:{},counts:{fadd:3,pct:2,word:2},mine:[],saved:[],paper:null},mem);
+let view='a',past=[],editing=null,warned=0,tm;
+const toast=t=>{$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',4500)};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){if(!warned++)toast('הדפדפן לא מאפשר שמירה. כדאי להוריד גיבוי.');return false}};
+const subjects=()=>{const m={};S.mine.forEach(x=>m['my:'+x.t]=x.t);return[...SUBJ,...(S.mine.length?[['השאלות שלי',m]]:[])]};
+
+function topics(){
+ const open=new Set([...document.querySelectorAll('#topics details[open]')].map(d=>d.dataset.s));
+ $('topics').innerHTML=subjects().map(([s,t],i)=>{const n=Object.keys(t).reduce((a,k)=>a+(S.counts[k]||0),0);
+ return`<details data-s="${esc(s)}" ${open.has(s)||(!open.size&&(n||!i))?'open':''}><summary>${esc(s)} ${n?`<b>(${n})</b>`:''}</summary>${Object.entries(t).map(([k,v])=>`<div class="topic"><span>${esc(v)}</span><button data-k="${esc(k)}" data-d="1" aria-label="עוד שאלה: ${esc(v)}">+</button><input data-k="${esc(k)}" inputmode="numeric" value="${S.counts[k]||0}" aria-label="מספר שאלות: ${esc(v)}"><button data-k="${esc(k)}" data-d="-1" aria-label="פחות שאלה: ${esc(v)}">−</button></div>`).join('')}</details>`}).join('');
+ const n=total();$('make').textContent=n?`הכנת הדף (${n} שאלות)`:'בחרו נושאים';$('make').disabled=!n;
+}
+const total=()=>subjects().flatMap(([,t])=>Object.keys(t)).reduce((a,k)=>a+(S.counts[k]||0),0);
+const setCount=(k,v)=>{S.counts[k]=Math.max(0,Math.min(30,v|0));topics();store()};
+$('topics').onclick=e=>{const b=e.target.closest('button');if(b){const{k,d}=b.dataset;setCount(k,(S.counts[k]||0)+ +d);[...document.querySelectorAll('#topics button')].find(x=>x.dataset.k===k&&x.dataset.d===d)?.focus()}};
+$('topics').onchange=e=>e.target.dataset.k&&setCount(e.target.dataset.k,parseInt(e.target.value)||0);
+
+// one new question on topic k that is not in `used`
+function draw(k,level,style,used){
+ const lv=()=>level||R(1,3);let r=null,l;
+ if(GEN[k]){for(let i=0;i<80;i++){l=lv();const x=GEN[k](l);if(!used.has(x.q)){r=x;break}}}
+ else{
+  const all=k.startsWith('my:')?S.mine.filter(x=>'my:'+x.t===k).map(x=>[0,x.q,x.a,...x.w]):BANK[k]||[];
+  const free=shuffle(all.filter(x=>!used.has(x[1])));
+  const x=free.find(x=>!level||!x[0]||x[0]===level)||free.sort((a,b)=>Math.abs(a[0]-level)-Math.abs(b[0]-level))[0];
+  if(x){r={q:x[1],a:x[2],w:x.slice(3)};l=x[0]}
+ }
+ if(!r)return null;used.add(r.q);
+ const w=[...new Set(r.w.map(String))].filter(x=>x!==r.a).slice(0,3);
+ // connector / part-of-speech / grammar items need their options to be answerable
+ const need=['pos','conn','engr'].includes(k),ch=w.length&&(style==='choice'||need||(style==='mix'&&(k.startsWith('my:')||R(0,1))));
+ return{k,l,q:r.q,a:r.a,o:ch?shuffle([r.a,...w]):null};
+}
+const share=p=>{for(const v of['a','b']){const L=p[v];if(!L||!L.length)continue;const b=Math.floor(100/L.length),x=100-b*L.length;L.forEach((q,i)=>q.p=b+(i>=L.length-x?1:0))}};
+const remember=()=>{past.push(JSON.stringify(S.paper));if(past.length>30)past.shift()};
+function make(){
+ const f=S.form,used=new Set(),list=[],short=[];
+ for(const[,t]of subjects())for(const[k,name]of Object.entries(t))for(let i=0;i<(S.counts[k]||0);i++){const q=draw(k,+f.level,f.style,used);if(q)list.push(q);else{short.push(`${name} (${i})`);break}}
+ remember();S.paper={a:list,b:null};share(S.paper);view='a';render();store();
+ toast(short.length?`אין מספיק שאלות שונות בנושאים: ${short.join(', ')}. הדף הוכן עם מה שיש.`:'הדף מוכן');
+}
+function makeB(){
+ remember();const used=new Set(S.paper.a.map(q=>q.q)),p=S.paper;
+ p.b=shuffle(p.a.map(q=>{const n=GEN[q.k]&&!q.ed?draw(q.k,q.l,q.o?'choice':'open',used):null;return n?{...n,p:q.p}:{...q,o:q.o&&shuffle(q.o)}}));
+ view='b';render();store();
+}
+const title=()=>S.form.title||(S.form.kind==='test'?'מבחן':'דף עבודה');
+const letters='אבגדהוזחט';
+function sheet(v,ui){
+ const f=S.form,L=S.paper[v],t=f.kind==='test';
+ return`<article class="sheet"><h3>${M(title())}${S.paper.b?` · נוסח ${v==='a'?'א':'ב'}`:''}</h3><div class="who"><span>שם: <i></i></span><span>כיתה: <i></i></span><span>תאריך: <i></i></span>${t?'<span>ציון: <i></i></span>':''}</div>${f.instr?`<p>${M(f.instr)}</p>`:''}${f.text?`<div class="text" dir="auto">${M(f.text)}</div>`:''}${L.map((q,i)=>`<div class="q"><b>${i+1}.</b><div><div class="qt" dir="auto">${M(q.q)}${t?` <bdi class="pts">(${q.p} נק׳)</bdi>`:''}</div>${q.o?`<div class="opts">${q.o.map((o,j)=>`<div>${letters[j]}. <bdi>${M(o)}</bdi></div>`).join('')}</div>`:f.space==='gap'?'<div class="gap"></div>':f.space==='lines'?'<div class="lines"><i></i><i></i></div>':''}</div>${ui?`<div class="acts" data-i="${i}"><button data-a="swap">החלפה</button><button data-a="edit">עריכה</button><button data-a="up" ${i?'':'disabled'}>למעלה</button><button data-a="down" ${i<L.length-1?'':'disabled'}>למטה</button><button data-a="del">מחיקה</button></div>`:''}</div>`).join('')}</article>`;
+}
+const key=v=>`<article class="sheet key"><h3>תשובות: ${M(title())}${S.paper.b?` · נוסח ${v==='a'?'א':'ב'}`:''}</h3><table><thead><tr><th>שאלה</th><th>תשובה</th>${S.form.kind==='test'?'<th>נקודות</th>':''}</tr></thead><tbody>${S.paper[v].map((q,i)=>`<tr><td>${i+1}</td><td>${q.o?letters[q.o.indexOf(q.a)]+'. ':''}<bdi>${M(q.a||'לפי שיקול דעת')}</bdi></td>${S.form.kind==='test'?`<td>${q.p}</td>`:''}</tr>`).join('')}</tbody></table></article>`;
+function render(){
+ const p=S.paper,has=p&&p.a.length;if(!has||(view==='b'&&!p.b))view='a';
+ $('undo').disabled=!past.length;$('save').disabled=$('doPrint').disabled=!has;
+ if(!has){$('tabs').innerHTML='';$('info').textContent='';$('paper').innerHTML='<div class="sheet empty"><h3>הדף עוד ריק</h3><p>בחרו נושאים ומספר שאלות, ולחצו על הכנת הדף.</p></div>';return}
+ $('tabs').innerHTML=[['a',p.b?'נוסח א׳':'הדף'],...(p.b?[['b','נוסח ב׳']]:[]),['key','תשובות']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${v===view}">${n}</button>`).join('')+(p.b?'':'<button id="mkb">יצירת נוסח ב׳</button>');
+ $('paper').innerHTML=view==='key'?key('a')+(p.b?'<br>'+key('b'):''):sheet(view,true);
+ const L=p[view]||p.a,s=L.reduce((a,q)=>a+q.p,0);
+ $('info').textContent=S.form.kind==='test'?`${L.length} שאלות, ${s} נקודות${s===100?'':'. שימו לב: הסכום אינו 100'}`:`${L.length} שאלות`;
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='mkb')return makeB();view=b.dataset.v;render()};
+$('paper').onclick=e=>{
+ const b=e.target.closest('.acts button');if(!b)return;const i=+b.parentNode.dataset.i,L=S.paper[view],a=b.dataset.a,q=L[i];
+ if(a==='edit'){editing=i;$('eq').value=q.q;$('ea').value=q.a;$('ew').value=(q.o||[]).filter(x=>x!==q.a).join('\n');$('ep').value=q.p;$('eptsL').hidden=S.form.kind!=='test';$('edit').returnValue='';$('edit').showModal();return}
+ if(a==='swap'){const n=draw(q.k,+S.form.level,S.form.style,new Set(L.map(x=>x.q)));if(!n)return toast('אין עוד שאלות שונות בנושא הזה');remember();L[i]={...n,p:q.p}}
+ else{remember();if(a==='del'){const even=L.reduce((s,x)=>s+x.p,0)===100&&Math.max(...L.map(x=>x.p))-Math.min(...L.map(x=>x.p))<2;L.splice(i,1);if(even)share({[view]:L})}
+ else{const j=i+(a==='up'?-1:1);[L[i],L[j]]=[L[j],L[i]]}}
+ render();store();
+};
+$('edit').onclose=()=>{
+ if($('edit').returnValue!=='ok')return;const q=S.paper[view][editing],a=$('ea').value.trim(),w=[...new Set($('ew').value.split('\n').map(x=>x.trim()).filter(x=>x&&x!==a))].slice(0,7);
+ if(w.length&&!a)return toast('לא עודכן: בשאלה אמריקאית צריך תשובה נכונה');
+ remember();const old=q.o||[],nw=[a,...w],same=old.length===nw.length&&nw.every(x=>old.includes(x));
+ Object.assign(q,{q:$('eq').value.trim(),a,o:w.length?(same?old:shuffle(nw)):null,p:Math.max(0,parseInt($('ep').value)||0),ed:1});render();store();
+};
+$('make').onclick=make;
+$('undo').onclick=()=>{if(past.length){S.paper=JSON.parse(past.pop());render();store()}};
+const printed=()=>{if(!S.paper||!S.paper.a.length)return;const w=$('what').value,v=S.paper.b?['a','b']:['a'];$('print').innerHTML=(w!=='keys'?v.map(x=>sheet(x)).join(''):'')+(w!=='papers'?v.map(key).join(''):'')};
+addEventListener('beforeprint',printed);
+$('doPrint').onclick=()=>{printed();window.print()};
+FIELDS.forEach(k=>{if(S.form[k]!==undefined)$(k).value=S.form[k];S.form[k]=$(k).value;$(k).oninput=()=>{S.form[k]=$(k).value;render();store()}});
+
+// saved papers
+const slist=()=>$('slist').innerHTML=S.saved.length?S.saved.map((s,i)=>`<div class="item"><span>${esc(s.name)}<br><small>${esc(s.date)}, ${s.paper.a.length} שאלות</small></span><button data-i="${i}" data-a="open">פתיחה</button><button data-i="${i}" data-a="del">מחיקה</button></div>`).join(''):'<p>עוד לא נשמרו דפים. לחיצה על שמירה תוסיף לכאן את הדף הפתוח.</p>';
+$('save').onclick=()=>{S.saved.unshift(JSON.parse(JSON.stringify({name:title(),date:new Date().toLocaleDateString('he-IL'),form:S.form,paper:S.paper})));if(store())toast('הדף נשמר בדפים השמורים')};
+$('openSaved').onclick=()=>{slist();$('saved').showModal()};
+$('slist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+ if(b.dataset.a==='del'){if(!confirm('למחוק את הדף השמור?'))return;S.saved.splice(i,1);slist()}
+ else{const s=JSON.parse(JSON.stringify(S.saved[i]));past=[];S.paper=s.paper;S.form=s.form;FIELDS.forEach(k=>$(k).value=S.form[k]??'');view='a';$('saved').close();render()}store()};
+
+// own questions
+const blist=()=>{$('btl').innerHTML=[...new Set(S.mine.map(x=>x.t))].map(t=>`<option value="${esc(t)}">`).join('');$('blist').innerHTML=S.mine.map((x,i)=>`<div class="item"><span><small>${esc(x.t)}</small><br>${M(x.q)}</span><button data-i="${i}">מחיקה</button></div>`).join('')};
+$('openBank').onclick=()=>{blist();$('bank').showModal()};
+$('badd').onclick=()=>{
+ const t=$('bt').value.trim(),rows=$('bq').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r[0]);
+ if(!t||!rows.length)return toast('צריך למלא נושא ולפחות שאלה אחת');
+ rows.forEach(([q,a='',...w])=>S.mine.push({t,q,a,w:a?w.filter(Boolean):[]}));$('bq').value='';blist();topics();if(store())toast(`נוספו ${rows.length} שאלות. הנושא מופיע ברשימת הנושאים.`);
+};
+$('blist').onclick=e=>{const b=e.target.closest('button');if(b&&confirm('למחוק את השאלה מהמאגר?')){S.mine.splice(+b.dataset.i,1);blist();topics();store()}};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({mine:S.mine,saved:S.saved})],{type:'application/json'}));a.download='גיבוי-דפי-עבודה.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
+ const d=JSON.parse(await f.text());if(!Array.isArray(d.mine)||!Array.isArray(d.saved)||!d.mine.every(x=>typeof x.t==='string'&&typeof x.q==='string'&&Array.isArray(x.w))||!d.saved.every(x=>x.form&&Array.isArray(x.paper?.a)))throw 0;
+ const add=(to,from)=>{const h=new Set(to.map(x=>JSON.stringify(x)));from.forEach(x=>h.has(JSON.stringify(x))||to.push(x))};add(S.mine,d.mine);add(S.saved,d.saved);
+ blist();topics();store();toast('הגיבוי נטען')}catch(x){toast('הקובץ אינו קובץ גיבוי תקין')}e.target.value=''};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+topics();if(S.paper)render();else{make();past=[];render();$('toast').textContent=''}
+}
+</script>
+</body>
+</html>
