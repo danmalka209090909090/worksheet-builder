@@ -21,3 +21,9 @@
 הבדיקה פועלת רק כשהדף פתוח ב-claude.ai בחשבון מחובר, ולא בפתיחת הקובץ מהמחשב: https://claude.ai/artifact/WCcAKDyEMsWAiwdLEuGYyT
 
 הקישור פרטי עד שבעל הדף משתף אותו.
+
+## האתר
+
+https://danmalka209090909090.github.io/worksheet-builder/
+
+דף הבית הוא `index.html`. התלת־ממד משתמש ב-Three.js (רישיון MIT), בקובץ `assets/three.min.js`.

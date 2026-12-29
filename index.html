@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>דפי עבודה לכיתה ו׳</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="הכנת דפי עבודה ומבחנים לכיתה ו׳, ובדיקת מבחנים לפי מחוון.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* three colours: marigold, ink, crimson */
+:root{--gold:#ffc93c;--ink:#1f1a3d;--red:#c2255c;--big:Karantina,"Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:#fff;font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--big);font-weight:700;line-height:.84;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 32px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:19px;text-decoration:none;will-change:transform}
+.btn:hover{background:#a51c4c}
+.btn.two{background:none;border:2px solid currentColor;color:inherit;font-weight:500}
+.btn.two:hover{background:#0002}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* full bleed opening + sticky product */
+#stage{height:480vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--gold)}
+.wipe{position:absolute;left:28%;top:62%;width:260vmax;height:260vmax;margin:-130vmax;border-radius:50%;background:var(--ink);transform:scale(0)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glyph{position:absolute;font-family:var(--big);line-height:1;color:var(--ink);opacity:.1;will-change:transform;user-select:none}
+.hero{position:absolute;inset:0;color:var(--ink);padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(18px,3vh,32px)}
+.hero h1{font-size:clamp(92px,min(19vw,31vh),340px)}
+.hero h1 span{display:block}
+.hero p{max-width:30ch;font-size:clamp(17px,1.6vw,22px);font-weight:500}
+.cap{position:absolute;inset-inline:0;top:clamp(20px,5vh,56px);text-align:center;padding:0 16px;opacity:0}
+.cap h2{font-size:clamp(48px,7vw,104px)}
+.part{position:absolute;left:0;top:0;width:196px;text-align:center;opacity:0;font-size:15px;line-height:1.4}
+.part b{display:block;font-size:19px;color:var(--gold)}
+
+/* bento of glass cards */
+#more{position:relative;padding:clamp(72px,10vw,150px) max(4vw,16px);overflow:hidden}
+.blob{position:absolute;border-radius:50%;will-change:transform}
+#more>h2{position:relative;font-size:clamp(64px,10vw,150px);margin-bottom:clamp(24px,4vw,52px)}
+.bento{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(236px,auto);gap:16px;max-width:1280px;margin:auto}
+.card{border-radius:24px;padding:24px;background:linear-gradient(145deg,#ffffff2e,#ffffff0a 45%),#1f1a3db8;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid #ffffff4d;box-shadow:inset 0 1px 0 #ffffff66,0 18px 40px #0004;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:22px;line-height:1.2}
+.card p{color:#f1ecff}
+.card .pic{margin-top:auto;padding-top:14px}
+.a{grid-column:span 2;grid-row:span 2}.d{grid-column:span 2}.f{grid-column:span 3}
+.sheet{background:#fff;color:#111;padding:22px 26px;max-width:400px;margin-inline:auto;transform:rotate(-2.5deg);box-shadow:0 14px 30px #0005;font-size:17px}
+.sheet b{display:block;text-align:center;font-size:20px;border-bottom:2px solid;padding-bottom:8px;margin-bottom:12px}
+.sheet div{display:flex;gap:10px;align-items:center;min-height:54px}
+.fr{display:inline-flex;flex-direction:column;text-align:center;line-height:1.15;vertical-align:middle;margin:0 4px}
+.fr i{font-style:normal;padding:0 4px}.fr i+i{border-top:1.5px solid}
+.lv{display:flex;align-items:flex-end;gap:8px;height:84px}
+.lv i{flex:1;font-style:normal;font-size:14px;display:flex;align-items:flex-end;justify-content:center;border-radius:8px 8px 0 0;background:var(--gold);color:var(--ink);font-weight:700;padding-bottom:4px}
+.ab{display:flex;gap:12px;font-family:var(--big);font-size:64px;line-height:1}
+.ab i{font-style:normal;background:#fff;color:var(--ink);padding:10px 20px;transform:rotate(4deg)}.ab i+i{background:var(--gold);transform:rotate(-5deg)}
+.pt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.pt b{font-family:var(--big);font-size:44px;line-height:1;color:var(--gold)}
+.top{display:flex;flex-wrap:wrap;gap:4px 22px;font-family:var(--big);font-size:clamp(32px,3.6vw,52px);line-height:1.05;color:var(--gold)}
+code{font:15px/1.6 Rubik,Arial,sans-serif;background:#0004;border-radius:10px;padding:10px 12px;display:block}
+
+#go{background:var(--gold);color:var(--ink);padding:clamp(80px,13vw,190px) max(4vw,16px);text-align:center}
+#go h2{font-size:clamp(84px,17vw,280px);margin-bottom:36px}
+#go .btns{justify-content:center}
+#go p{margin-top:30px;font-size:15px}
+
+.flat #stage{height:auto}.flat .pin{position:static;height:auto}.flat .hero{position:static;min-height:80vh}.flat .cap,.flat .part{position:static;opacity:1;transform:none!important;color:var(--ink);width:auto;padding:10px}.flat .part b{color:var(--red)}.flat canvas,.flat .wipe{display:none}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.a,.d,.f{grid-column:span 2}}
+@media(max-aspect-ratio:1/1){.hero{justify-content:flex-start}.part{width:min(37vw,190px);font-size:14px}.part b{font-size:16px}}
+@media(max-width:460px){.bento{grid-template-columns:minmax(0,1fr)}.a,.d,.f{grid-column:auto}.bento{grid-auto-rows:auto}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="pin">
+  <span class="glyph" data-v=".5" style="left:6%;top:4%;font-size:34vh">½</span>
+  <span class="glyph" data-v="1.1" style="left:44%;top:64%;font-size:26vh">%</span>
+  <span class="glyph" data-v="1.7" style="left:30%;top:8%;font-size:18vh">×</span>
+  <div class="wipe"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero" id="hero">
+   <h1><span>מכינים.</span><span>מדפיסים.</span><span>בודקים.</span></h1>
+   <p>דפי עבודה ומבחנים לכיתה ו׳, ובדיקה לפי מחוון.</p>
+   <div class="btns"><a class="btn magnet" href="דפי-עבודה-ומבחנים.html">הכנת דף עבודה</a><a class="btn two" href="#more">מה יש בפנים</a></div>
+  </div>
+  <div class="cap" id="cap"><h2>מה יש בתוך הכלי</h2></div>
+  <div class="part"><b>החוד: תרגילים</b>תרגילי חשבון חדשים בכל דף</div>
+  <div class="part"><b>העץ: רמות</b>קלה, בינונית, מאתגרת או מעורבת</div>
+  <div class="part"><b>הגוף: נושאים</b>חשבון, לשון, אנגלית ומדעים</div>
+  <div class="part"><b>הטבעת: ניקוד</b>המבחן מתחלק ל־100 נקודות</div>
+  <div class="part"><b>המחק: עריכה</b>מחליפים או מתקנים כל שאלה</div>
+ </div>
+</div>
+
+<section id="more">
+ <div class="blob" data-p=".16" style="width:46vw;height:46vw;background:var(--red);right:-10vw;top:14%"></div>
+ <div class="blob" data-p="-.12" style="width:34vw;height:34vw;background:var(--gold);left:4vw;top:46%"></div>
+ <div class="blob" data-p=".28" style="width:16vw;height:16vw;background:var(--red);left:34vw;top:22%"></div>
+ <h2>מהשאלה ועד הציון</h2>
+ <div class="bento">
+  <article class="card a"><h3>בוחרים נושאים ומקבלים דף</h3><p>קובעים כמה שאלות מכל נושא. אפשר להחליף כל שאלה לפני ההדפסה.</p><div class="pic"><div class="sheet"><b>דף עבודה: שברים</b><div>1. <bdi dir="ltr"><span class="fr"><i>1</i><i>4</i></span>+<span class="fr"><i>1</i><i>3</i></span>=</bdi></div><div>2. <bdi dir="ltr"><span class="fr"><i>7</i><i>8</i></span>−<span class="fr"><i>5</i><i>6</i></span>=</bdi></div><div>3. כמה הם 25% מתוך 80?</div></div></div></article>
+  <article class="card"><h3>רמות קושי</h3><p>אותו נושא, דף אחר.</p><div class="pic lv"><i style="height:42%">קלה</i><i style="height:70%">בינונית</i><i style="height:100%">מאתגרת</i></div></article>
+  <article class="card"><h3>נוסח ב׳ בלחיצה</h3><p>לכל נוסח יש דף תשובות.</p><div class="pic ab"><i>א</i><i>ב</i></div></article>
+  <article class="card d"><h3>הניקוד מגיע עם נימוק</h3><div class="pt"><b>3/5</b><span>דרך נכונה עם טעות חישוב אחת</span><b>2/2</b><span>סומנה תשובה ב׳, לפי המחוון</span></div><p>דוגמה. המורה קובעת את הציון.</p><a class="pic" href="https://claude.ai/artifact/WCcAKDyEMsWAiwdLEuGYyT" target="_blank" rel="noopener">לבודק המבחנים</a></article>
+  <article class="card"><h3>שאלות משלה</h3><p>שורה אחת לכל שאלה.</p><div class="pic"><code>מי הנהיג את בני ישראל ביציאה ממצרים? | משה | יהושע</code></div></article>
+  <article class="card f"><h3>הנושאים שכבר בפנים</h3><p>ואפשר להוסיף כל נושא אחר.</p><div class="pic top"><span>שברים</span><span>אחוזים</span><span>יחס</span><span>ממוצע</span><span>שטח ונפח</span><span>שורשים</span><span>חלקי הדיבר</span><span>אנגלית</span><span>גוף האדם</span><span>אנרגיה</span></div></article>
+ </div>
+</section>
+
+<section id="go">
+ <h2>מתחילים מדף אחד</h2>
+ <div class="btns"><a class="btn magnet" href="דפי-עבודה-ומבחנים.html">הכנת דף עבודה</a><a class="btn two magnet" href="https://claude.ai/artifact/WCcAKDyEMsWAiwdLEuGYyT" target="_blank" rel="noopener">בדיקת מבחן</a></div>
+ <p>לבודק המבחנים צריך חשבון Claude וגישה לקישור.</p>
+</section>
+
+<script src="assets/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
+
+// smooth scroll for mouse wheels; touch, keyboard and anchors stay native
+if(!calm){
+ let to=scrollY,on=false;
+ const step=()=>{const y=scrollY,d=to-y;if(Math.abs(d)<1){on=false;return}scrollTo({top:y+(Math.abs(d*.12)<1?Math.sign(d):d*.12),behavior:'instant'});requestAnimationFrame(step)};
+ addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(!on)to=scrollY;to=cl(to+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1),0,document.documentElement.scrollHeight-innerHeight);if(!on){on=true;requestAnimationFrame(step)}},{passive:false});
+ for(const n of['pointerdown','keydown','touchstart'])addEventListener(n,()=>to=scrollY,{passive:true});
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});
+
+// magnetic buttons
+if(!calm&&matchMedia('(hover:hover)').matches){
+ const ms=[...document.querySelectorAll('.magnet')].map(el=>({el,x:0,y:0,tx:0,ty:0}));let run=false;
+ const tick=()=>{let go=false;for(const m of ms){m.x+=(m.tx-m.x)*.18;m.y+=(m.ty-m.y)*.18;m.el.style.transform=`translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px)`;if(Math.abs(m.tx-m.x)+Math.abs(m.ty-m.y)>.1)go=true}run=go;if(go)requestAnimationFrame(tick)};
+ addEventListener('pointermove',e=>{for(const m of ms){const r=m.el.getBoundingClientRect(),dx=e.clientX-(r.left-m.x+r.width/2),dy=e.clientY-(r.top-m.y+r.height/2),near=Math.abs(dx)<r.width/2+60&&Math.abs(dy)<r.height/2+60;m.tx=near?dx*.32:0;m.ty=near?dy*.4:0}if(!run){run=true;requestAnimationFrame(tick)}});
+}
+
+const stage=$('stage'),parts=[...document.querySelectorAll('.part')],glyphs=[...document.querySelectorAll('.glyph')],blobs=[...document.querySelectorAll('.blob')],wipe=document.querySelector('.wipe');
+let gl=null;try{gl=window.THREE&&new THREE.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true})}catch(e){}
+if(!gl)document.documentElement.classList.add('flat');
+
+let scene,cam,pencil,seg=[],shadow,W,H,tall;
+if(gl){
+ gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.outputEncoding=THREE.sRGBEncoding;gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=.82;gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.1,80);cam.position.z=20;
+ // studio: softboxes baked into reflections, plus key, fill and rim lights
+ const room=new THREE.Scene();room.add(new THREE.Mesh(new THREE.BoxGeometry(30,30,30),new THREE.MeshBasicMaterial({color:0x4a4656,side:THREE.BackSide})));
+ for(const[x,y,z,w,h,i]of[[0,14,4,18,8,7],[-14,3,6,5,18,4],[14,0,2,3,20,5],[0,-3,14,10,3,1.5]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m)}
+ const pm=new THREE.PMREMGenerator(gl);scene.environment=pm.fromScene(room,.03).texture;
+ const key=new THREE.DirectionalLight(0xfff4e0,1.5);key.position.set(5,8,11);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=9;key.shadow.bias=-.0006;key.shadow.normalBias=.06;Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,far:40});scene.add(key);
+ const rim=new THREE.DirectionalLight(0xffffff,.9);rim.position.set(-8,2,-4);scene.add(rim);
+ shadow=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({color:0x1f1a3d,opacity:.3}));shadow.position.z=-1.7;shadow.receiveShadow=true;scene.add(shadow);
+
+ // pencil along Y: the sharpening cone cuts the rounded hexagon, which gives the scalloped paint edge
+ const mat=(c,r,m=0,o={})=>new THREE.MeshPhysicalMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:r,metalness:m,side:THREE.DoubleSide,...o});
+ const N=192,TIP=-4,K=.24,AP=.44,TOP=2;
+ const hex=t=>{const a=((t%(Math.PI/3))+Math.PI/3)%(Math.PI/3);return Math.min(.49,AP/Math.cos(a>Math.PI/6?a-Math.PI/3:a))},cut=t=>TIP+hex(t)/K;
+ const skin=(lo,hi,flat)=>{const p=[],ix=[];for(let i=0;i<=N;i++){const t=i/N*2*Math.PI;for(const[r,y]of[lo(t),hi(t)])p.push(Math.sin(t)*r,y,Math.cos(t)*r)}for(let i=0;i<N;i++){const a=i*2;ix.push(a,a+2,a+1,a+1,a+2,a+3)}let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);if(flat)g=g.toNonIndexed();g.computeVertexNormals();return g};
+ const lathe=a=>new THREE.LatheGeometry(a.map(p=>new THREE.Vector2(...p)),72);
+ const lead=mat('#57508a',.35,.3),wood=mat('#f0c48c',.75),paint=mat('#c2255c',.28,0,{clearcoat:1,clearcoatRoughness:.12}),metal=mat('#f3dfa6',.24,1),rub=mat('#fff3dc',.85);
+ pencil=new THREE.Group();scene.add(pencil);
+ const add=(mid,out,...ms)=>{const g=new THREE.Group();for(const[geo,m]of ms){const x=new THREE.Mesh(geo,m);x.castShadow=x.receiveShadow=true;g.add(x)}pencil.add(g);seg.push({g,mid,out})};
+ const yl=TIP+.15/K;
+ add(-3.7,-1.7,[lathe([[0,TIP+.02],[.025,TIP+.09],[.15,yl],[0,yl]]),lead]);
+ add(-2.8,-.9,[skin(()=>[.15,yl],t=>[hex(t),cut(t)]),wood],[skin(()=>[0,cut(0)],t=>[hex(t),cut(t)]),wood],[lathe([[0,yl],[.15,yl]]),lead]);
+ add(0,0,[skin(t=>[hex(t),cut(t)],t=>[hex(t),TOP],true),paint],[lathe([[0,TOP],[.43,TOP]]),wood],[skin(()=>[.16,cut(0)+.02],t=>[hex(t),cut(t)]),wood]);
+ const rg=[[.45,TOP]];for(let i=0;i<=60;i++){const y=TOP+.04+i/60*.78,b=(y>TOP+.12&&y<TOP+.34)||(y>TOP+.5&&y<TOP+.72);rg.push([.5+(b?.025*Math.sin((y-TOP)*85):0),y])}rg.push([.45,TOP+.84]);
+ add(TOP+.42,.95,[lathe(rg),metal]);
+ const er=[[0,TOP+.6],[.45,TOP+.6],[.45,TOP+1.3]];for(let i=0;i<=10;i++){const a=i/10*Math.PI/2;er.push([.29+.16*Math.cos(a),TOP+1.3+.16*Math.sin(a)])}er.push([0,TOP+1.46]);
+ add(TOP+1.1,1.9,[lathe(er),rub]);
+ // stamp on the paint
+ const c=document.createElement('canvas');c.width=1024;c.height=160;const x=c.getContext('2d');x.fillStyle='#ffc93c';x.font='700 88px Rubik,Arial';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText('כיתה ו׳  ·  שברים  ·  HB',512,86);
+ const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;const st=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.406),new THREE.MeshStandardMaterial({map:tx,transparent:true,roughness:.35,metalness:.3}));st.position.set(0,.2,AP+.004);st.rotation.z=Math.PI/2;seg[2].g.add(st);
+}
+function size(){W=innerWidth;H=document.querySelector('.pin').clientHeight;tall=W<H;if(gl){gl.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}}
+addEventListener('resize',size);size();
+
+let sp=null,last=0,v=gl&&new THREE.Vector3();
+function frame(now){
+ requestAnimationFrame(frame);
+ const mid=innerHeight/2;
+ if(!calm)for(const b of blobs){const r=b.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)b.style.transform=`translateY(${((r.top+r.height/2-mid)*+b.dataset.p).toFixed(1)}px)`}
+ const box=stage.getBoundingClientRect();if(!gl||box.bottom<0)return;
+ const goal=cl(-box.top/(box.height-innerHeight));const k=1-Math.exp(-(now-last)/110);last=now;sp=sp===null||calm?goal:sp+(goal-sp)*k;const p=sp;
+ const turn=ease(p,.08,.34),burst=ease(p,.34,.64),lab=ease(p,.58,.7),vh=2*20*Math.tan(Math.PI/12),vw=vh*W/H;
+ // hero copy leaves, ink floods in
+ const out=ease(p,.04,.2);$('hero').style.opacity=1-out;$('hero').style.transform=`translateY(${-p*H*1.1}px)`;$('hero').style.visibility=out>.99?'hidden':'';
+ wipe.style.transform=`scale(${ease(p,.1,.36)})`;
+ for(const g of glyphs)g.style.transform=calm?'':`translateY(${(-p*H*2.2*+g.dataset.v).toFixed(1)}px) rotate(${p*40*+g.dataset.v}deg)`;
+ $('cap').style.opacity=ease(p,.34,.46);
+ // pose
+ const t=calm?0:now/1000,idle=1-turn,end=tall?0:-Math.PI/2;
+ const s0=tall?vh*.057:Math.min(vh*.135,vw*.085),s1=tall?vh*.064:vw*.081;
+ pencil.scale.setScalar(mix(s0,s1,turn));
+ pencil.rotation.set(idle*.22,idle*(-.35+Math.sin(t*.5)*.1),mix(-.72,end,turn)+Math.sin(t*.7)*.02*idle,'ZXY');
+ pencil.position.set(mix(tall?-vw*.03:-vw*.24,0,turn),mix(tall?-vh*.27:-vh*.02,tall?-vh*.04:-vh*.03,turn)+Math.sin(t*.9)*.08*idle,0);
+ shadow.material.opacity=.3*(1-turn);
+ seg.forEach((q,i)=>{q.g.position.y=q.out*burst;q.g.rotation.y=burst*(i-2)*.25});
+ pencil.updateMatrixWorld();
+ seg.forEach((q,i)=>{
+  v.set(0,q.mid,0).applyMatrix4(q.g.matrixWorld).project(cam);const x=(v.x+1)/2*W,y=(1-v.y)/2*H,e=parts[i],w=e.offsetWidth,h=e.offsetHeight,up=i%2,gap=(tall?.62:.95)*s1/vh*H+14;
+  const X=tall?(up?x-gap-w:x+gap):cl(x-w/2,12,W-w-12),Y=tall?y-h/2:(up?y-gap-h:y+gap);
+  const o=cl(lab*3-i*.4);e.style.opacity=o;e.style.transform=`translate(${X.toFixed(1)}px,${(Y+(1-o)*18).toFixed(1)}px)`;
+ });
+ gl.render(scene,cam);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
