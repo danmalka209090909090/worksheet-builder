@@ -47,20 +47,29 @@ summary b{color:var(--acc)}
 .who span{flex:1 1 130px;display:flex;gap:6px;white-space:nowrap}
 .who span i{flex:1;border-bottom:1px solid #777}
 .text{white-space:pre-wrap;border:1px solid #999;padding:12px 16px;margin-bottom:18px}
-.q{display:grid;grid-template-columns:30px minmax(0,1fr);break-inside:avoid;margin-bottom:18px}
-.q>b{font-size:17px}
-.qt{white-space:pre-wrap}
+.q{display:grid;grid-template-columns:calc(var(--d,1)*.68em + .55em) minmax(0,1fr);column-gap:12px;break-inside:avoid;padding:26px 0;border-top:1px solid #e4dfd2}
+.q>b{font-variant-numeric:tabular-nums}
+.qt{white-space:pre-wrap;line-height:1.7}
 .pts{font-size:13px;color:#444;white-space:nowrap}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin-top:6px}
-.lines i{display:block;height:32px;border-bottom:1px solid #aaa}
-.gap{height:88px}
-.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:14px}
+.lines i{display:block;height:38px;border-bottom:1px solid #aaa}
+.gap{height:104px}
+.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .acts button{background:#f3f0e6;color:#222;border:0;min-height:44px;font-size:14px;padding:2px 11px}
 .acts button:hover{background:#ffdf85}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.86em;margin:0 3px}
 .fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid}
 .key td,.key th{border-bottom:1px solid #bbb;padding:7px;text-align:start}
 .key table{width:100%;border-collapse:collapse}
+.addbar{justify-content:center;margin-top:24px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0}legend{float:inline-start;width:100%;font-weight:700;color:var(--acc);margin-bottom:4px}legend+*{clear:both}
+.pq{white-space:pre-wrap;margin-bottom:10px;overflow-wrap:anywhere}
+.pick{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;font-size:16px;font-weight:400;cursor:pointer}.pick input{width:20px;min-height:20px;flex:none;accent-color:var(--acc)}
+.pa{margin-bottom:8px}
+.keep{display:flex;gap:10px;align-items:center;margin:14px 0}.keep input{width:20px;min-height:20px;flex:none;accent-color:var(--acc)}
+#qtext{min-height:190px;line-height:1.7}
+#quiz{width:min(760px,calc(100vw - 24px))}
+.foot{position:sticky;bottom:-22px;background:var(--card);padding:12px 0;border-top:1px solid var(--line)}
 .empty{text-align:center;padding:60px 16px}
 dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:90vh;overflow:auto;padding:22px}
 dialog::backdrop{background:#120e2899}
@@ -70,11 +79,12 @@ dialog::backdrop{background:#120e2899}
 #toast:empty{display:none}
 #print{display:none}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}}
-@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}.q{column-gap:8px}}
 @page{size:A4;margin:15mm}
 @media print{
  body{background:#fff}header,main,dialog,#toast{display:none!important}#print{display:block}
  .sheet{padding:0;box-shadow:none;font-size:12.5pt}.sheet+.sheet{break-before:page}
+ .q{border:0;padding:0;margin-bottom:26px}
  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.key tr{break-inside:avoid}
 }
 </style>
@@ -82,6 +92,7 @@ dialog::backdrop{background:#120e2899}
 <body>
 <header>
  <h1>דפי עבודה ומבחנים</h1>
+ <button id="openQuiz" class="main">הוספת שאלון משלי</button>
  <button id="openBank">השאלות שלי</button>
  <button id="openSaved">דפים שמורים</button>
 </header>
@@ -114,13 +125,29 @@ dialog::backdrop{background:#120e2899}
 </main>
 
 <dialog id="edit"><form method="dialog">
- <h2>עריכת שאלה</h2>
+ <h2 id="edith">עריכת שאלה</h2>
  <label>השאלה<textarea id="eq"></textarea></label>
  <label>התשובה הנכונה<input id="ea"></label>
  <label>תשובות שגויות, אחת בכל שורה (ריק = שאלה פתוחה)<textarea id="ew"></textarea></label>
  <label id="eptsL">נקודות<input id="ep" type="number" min="0" max="100"></label>
  <div class="row"><button class="main" value="ok">עדכון</button><button value="no" formnovalidate>ביטול</button></div>
 </form></dialog>
+
+<dialog id="quiz">
+ <div class="row"><h2>הוספת שאלון משלי</h2><button class="push" data-close>סגירה</button></div>
+ <label>שם השאלון<input id="qname" placeholder="למשל: חזרה על תנ״ך"></label>
+ <label>מדביקים כאן את כל השאלון<textarea id="qtext" placeholder="1. מהי בירת מצרים?
+א. דמשק
+ב. קהיר *
+ג. אתונה
+
+2. הסבירו למה חשוב לחסוך במים."></textarea></label>
+ <p class="note">אפשר להעתיק מ-Word או מכל מקום. מתחילים כל שאלה במספר וכל תשובה באות. כוכבית מסמנת את התשובה הנכונה, ואפשר גם לסמן אותה כאן למטה.</p>
+ <p class="note" id="qinfo" role="status"></p>
+ <div id="qprev"></div>
+ <div class="foot"><label class="keep"><input type="checkbox" id="qkeep" checked><span>לשמור גם במאגר שלי, לשימוש חוזר</span></label>
+ <div class="row"><button class="main" id="qnew">דף חדש מהשאלון</button><button id="qadd">הוספה לדף הפתוח</button></div></div>
+</dialog>
 
 <dialog id="bank">
  <div class="row"><h2>השאלות שלי</h2><button class="push" data-close>סגירה</button></div>
@@ -310,6 +337,7 @@ function draw(k,level,style,used){
   if(x){r={q:x[1],a:x[2],w:x.slice(3)};l=x[0]}
  }
  if(!r)return null;used.add(r.q);
+ const own=k.startsWith('my:')&&S.mine.find(x=>'my:'+x.t===k&&x.q===r.q);if(own&&own.o)return{k,l,q:r.q,a:r.a,o:[...own.o]};
  const w=[...new Set(r.w.map(String))].filter(x=>x!==r.a).slice(0,3);
  // connector / part-of-speech / grammar items need their options to be answerable
  const need=['pos','conn','engr'].includes(k)||/מהבא/.test(r.q),ch=w.length&&(style==='choice'||need||(style==='mix'&&(k.startsWith('my:')||R(0,1))));
@@ -325,38 +353,42 @@ function make(){
 }
 function makeB(){
  remember();const used=new Set(S.paper.a.map(q=>q.q)),p=S.paper;
- p.b=shuffle(p.a.map(q=>{const n=GEN[q.k]&&!q.ed?draw(q.k,q.l,q.o?'choice':'open',used):null;return n?{...n,p:q.p}:{...q,o:q.o&&shuffle(q.o)}}));
+ p.b=shuffle(p.a.map(q=>{const n=GEN[q.k]&&!q.ed?draw(q.k,q.l,q.o?'choice':'open',used):null;return n?{...n,p:q.p}:{...q,o:q.o&&(q.o.some(o=>/תשובות|אף תשובה|אף אח/.test(o))?[...q.o]:shuffle(q.o))}}));
  view='b';render();store();
 }
 const title=()=>S.form.title||(S.form.kind==='test'?'מבחן':'דף עבודה');
 const letters='אבגדהוזחט';
 function sheet(v,ui){
  const f=S.form,L=S.paper[v],t=f.kind==='test';
- return`<article class="sheet"><h3>${M(title())}${S.paper.b?` · נוסח ${v==='a'?'א':'ב'}`:''}</h3><div class="who"><span>שם: <i></i></span><span>כיתה: <i></i></span><span>תאריך: <i></i></span>${t?'<span>ציון: <i></i></span>':''}</div>${f.instr?`<p>${M(f.instr)}</p>`:''}${f.text?`<div class="text" dir="auto">${M(f.text)}</div>`:''}${L.map((q,i)=>`<div class="q"><b>${i+1}.</b><div><div class="qt" dir="auto">${M(q.q)}${t?` <bdi class="pts">(${q.p} נק׳)</bdi>`:''}</div>${q.o?`<div class="opts">${q.o.map((o,j)=>`<div>${letters[j]}. <bdi>${M(o)}</bdi></div>`).join('')}</div>`:f.space==='gap'?'<div class="gap"></div>':f.space==='lines'?'<div class="lines"><i></i><i></i></div>':''}</div>${ui?`<div class="acts" data-i="${i}"><button data-a="swap">החלפה</button><button data-a="edit">עריכה</button><button data-a="up" ${i?'':'disabled'}>למעלה</button><button data-a="down" ${i<L.length-1?'':'disabled'}>למטה</button><button data-a="del">מחיקה</button></div>`:''}</div>`).join('')}</article>`;
+ return`<article class="sheet" style="--d:${String(L.length).length}"><h3>${M(title())}${S.paper.b?` · נוסח ${v==='a'?'א':'ב'}`:''}</h3><div class="who"><span>שם: <i></i></span><span>כיתה: <i></i></span><span>תאריך: <i></i></span>${t?'<span>ציון: <i></i></span>':''}</div>${f.instr?`<p>${M(f.instr)}</p>`:''}${f.text?`<div class="text" dir="auto">${M(f.text)}</div>`:''}${L.map((q,i)=>`<div class="q"><b>${i+1}.</b><div><div class="qt" dir="auto">${M(q.q)}${t?` <bdi class="pts">(${q.p} נק׳)</bdi>`:''}</div>${q.o?`<div class="opts">${q.o.map((o,j)=>`<div>${letters[j]}. <bdi>${M(o)}</bdi></div>`).join('')}</div>`:f.space==='gap'?'<div class="gap"></div>':f.space==='lines'?'<div class="lines"><i></i><i></i></div>':''}</div>${ui?`<div class="acts" data-i="${i}"><button data-a="swap">החלפה</button><button data-a="edit">עריכה</button><button data-a="up" ${i?'':'disabled'}>למעלה</button><button data-a="down" ${i<L.length-1?'':'disabled'}>למטה</button><button data-a="del">מחיקה</button></div>`:''}</div>`).join('')}</article>`;
 }
-const key=v=>`<article class="sheet key"><h3>תשובות: ${M(title())}${S.paper.b?` · נוסח ${v==='a'?'א':'ב'}`:''}</h3><table><thead><tr><th>שאלה</th><th>תשובה</th>${S.form.kind==='test'?'<th>נקודות</th>':''}</tr></thead><tbody>${S.paper[v].map((q,i)=>`<tr><td>${i+1}</td><td>${q.o?letters[q.o.indexOf(q.a)]+'. ':''}<bdi>${M(q.a||'לפי שיקול דעת')}</bdi></td>${S.form.kind==='test'?`<td>${q.p}</td>`:''}</tr>`).join('')}</tbody></table></article>`;
+const key=v=>`<article class="sheet key"><h3>תשובות: ${M(title())}${S.paper.b?` · נוסח ${v==='a'?'א':'ב'}`:''}</h3><table><thead><tr><th>שאלה</th><th>תשובה</th>${S.form.kind==='test'?'<th>נקודות</th>':''}</tr></thead><tbody>${S.paper[v].map((q,i)=>`<tr><td>${i+1}</td><td>${q.o&&q.o.includes(q.a)?letters[q.o.indexOf(q.a)]+'. ':''}<bdi>${M(q.a||'לפי שיקול דעת')}</bdi></td>${S.form.kind==='test'?`<td>${q.p}</td>`:''}</tr>`).join('')}</tbody></table></article>`;
+const ADDBAR='<div class="row addbar"><button id="add1">הוספת שאלה</button><button id="addq">הוספת שאלון</button></div>';
 function render(){
  const p=S.paper,has=p&&p.a.length;if(!has||(view==='b'&&!p.b))view='a';
  $('undo').disabled=!past.length;$('save').disabled=$('doPrint').disabled=!has;
- if(!has){$('tabs').innerHTML='';$('info').textContent='';$('paper').innerHTML='<div class="sheet empty"><h3>הדף עוד ריק</h3><p>בחרו נושאים ומספר שאלות, ולחצו על הכנת הדף.</p></div>';return}
+ if(!has){$('tabs').innerHTML='';$('info').textContent='';$('paper').innerHTML='<div class="sheet empty"><h3>הדף עוד ריק</h3><p>בחרו נושאים ומספר שאלות, ולחצו על הכנת הדף. אפשר גם להוסיף שאלון משלכם.</p></div>'+ADDBAR;return}
  $('tabs').innerHTML=[['a',p.b?'נוסח א׳':'הדף'],...(p.b?[['b','נוסח ב׳']]:[]),['key','תשובות']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${v===view}">${n}</button>`).join('')+(p.b?'':'<button id="mkb">יצירת נוסח ב׳</button>');
- $('paper').innerHTML=view==='key'?key('a')+(p.b?'<br>'+key('b'):''):sheet(view,true);
+ $('paper').innerHTML=view==='key'?key('a')+(p.b?'<br>'+key('b'):''):sheet(view,true)+ADDBAR;
  const L=p[view]||p.a,s=L.reduce((a,q)=>a+q.p,0);
  $('info').textContent=S.form.kind==='test'?`${L.length} שאלות, ${s} נקודות${s===100?'':'. שימו לב: הסכום אינו 100'}`:`${L.length} שאלות`;
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='mkb')return makeB();view=b.dataset.v;render()};
 $('paper').onclick=e=>{
+ if(e.target.id==='add1')return addOne();if(e.target.id==='addq')return openQuiz();
  const b=e.target.closest('.acts button');if(!b)return;const i=+b.parentNode.dataset.i,L=S.paper[view],a=b.dataset.a,q=L[i];
- if(a==='edit'){editing=i;$('eq').value=q.q;$('ea').value=q.a;$('ew').value=(q.o||[]).filter(x=>x!==q.a).join('\n');$('ep').value=q.p;$('eptsL').hidden=S.form.kind!=='test';$('edit').returnValue='';$('edit').showModal();return}
+ if(a==='edit'){editing=i;$('edith').textContent='עריכת שאלה';$('eq').value=q.q;$('ea').value=q.a;$('ew').value=(q.o||[]).filter(x=>x!==q.a).join('\n');$('ep').value=q.p;$('eptsL').hidden=S.form.kind!=='test';$('edit').returnValue='';$('edit').showModal();return}
  if(a==='swap'){const n=draw(q.k,+S.form.level,S.form.style,new Set(L.map(x=>x.q)));if(!n)return toast('אין עוד שאלות שונות בנושא הזה');remember();L[i]={...n,p:q.p}}
  else{remember();if(a==='del'){const even=L.reduce((s,x)=>s+x.p,0)===100&&Math.max(...L.map(x=>x.p))-Math.min(...L.map(x=>x.p))<2;L.splice(i,1);if(even)share({[view]:L})}
  else{const j=i+(a==='up'?-1:1);[L[i],L[j]]=[L[j],L[i]]}}
  render();store();
 };
 $('edit').onclose=()=>{
- if($('edit').returnValue!=='ok')return;const q=S.paper[view][editing],a=$('ea').value.trim(),w=[...new Set($('ew').value.split('\n').map(x=>x.trim()).filter(x=>x&&x!==a))].slice(0,7);
- if(w.length&&!a)return toast('לא עודכן: בשאלה אמריקאית צריך תשובה נכונה');
- remember();const old=q.o||[],nw=[a,...w],same=old.length===nw.length&&nw.every(x=>old.includes(x));
+ if($('edit').returnValue!=='ok')return;const q=editing<0?{}:S.paper[view][editing],a=$('ea').value.trim(),w=[...new Set($('ew').value.split('\n').map(x=>x.trim()).filter(x=>x&&x!==a))].slice(0,7);
+ if(!$('eq').value.trim())return toast('לא נשמר: השאלה ריקה');
+ if(w.length&&!a)toast('שימו לב: לא נכתבה תשובה נכונה');
+ if(editing<0)return append([{k:'own',l:0,q:$('eq').value.trim(),a,o:w.length?shuffle([a,...w].filter(Boolean)):null,ed:1}]);
+ remember();const old=q.o||[],nw=[a,...w].filter(Boolean),same=old.length===nw.length&&nw.every(x=>old.includes(x));
  Object.assign(q,{q:$('eq').value.trim(),a,o:w.length?(same?old:shuffle(nw)):null,p:Math.max(0,parseInt($('ep').value)||0),ed:1});render();store();
 };
 $('make').onclick=make;
@@ -365,6 +397,59 @@ const printed=()=>{if(!S.paper||!S.paper.a.length)return;const w=$('what').value
 addEventListener('beforeprint',printed);
 $('doPrint').onclick=()=>{printed();window.print()};
 FIELDS.forEach(k=>{if(S.form[k]!==undefined)$(k).value=S.form[k];S.form[k]=$(k).value;$(k).oninput=()=>{S.form[k]=$(k).value;render();store()}});
+
+// a whole questionnaire pasted as text
+const LET=/^(?:[א-ט]|[a-i])$/i,idx=c=>'אבגדהוזחט'.includes(c)?'אבגדהוזחט'.indexOf(c):c.toLowerCase().charCodeAt(0)-97;
+function parseQuiz(txt){
+ const lines=txt.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/[\u00a0\t]/g,' ').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const num=s=>s.match(/^שאלה\s+(\d{1,3})\s*[.):–-]?\s*(.*)$/)||s.match(/^(\d{1,3})\s*[.)]\s*(?!\d)(.*)$/);
+ // options that continue from letter number `from`; returns [text before, options]
+ const cut=(s,from)=>{const at=[];let n=from;for(const m of s.matchAll(/(^|\s)(\*?)\(?([א-טa-iA-I])[.)׳']\s*/g))if(idx(m[3])===n){at.push([m.index,m.index+m[0].length,m[2]]);n++}
+  return[at.length?s.slice(0,at[0][0]).trim():s,at.map((x,i)=>x[2]+s.slice(x[1],at[i+1]?.[0]).trim())]};
+ const numbered=lines.some(num),out=[],before=[];let c=null;
+ for(const s of lines){
+  const m=num(s),an=s.match(/^(?:ה?תשובה(?: ה?נכונה)?|פתרון)\s*[:\-–]\s*(.+)$/);
+  if(m){c={q:'',a:'',o:[]};out.push(c);const[t,o]=cut(m[2],0);if(o.length>1){c.q=t;c.o=o}else c.q=m[2];continue}
+  if(an&&c){c.a=an[1];continue}
+  if(c){const[t,o]=cut(s,c.o.length);if(o.length&&!t){c.o.push(...o);continue}}
+  if(!numbered){c={q:s,a:'',o:[]};out.push(c);const[t,o]=cut(s,0);if(t&&o.length>1){c.q=t;c.o=o}continue}
+  if(!c){before.push(s);continue}
+  if(c.o.length)c.o[c.o.length-1]+=' '+s;else c.q+=(c.q?'\n':'')+s;
+ }
+ for(const x of out){
+  const p=x.q.match(/\s*\(?(\d{1,3})\s*(?:נקודות|נק[׳'.]?)\)?/);if(p&&/\(/.test(p[0])){x.p=+p[1];x.q=x.q.replace(p[0]+(x.q[p.index+p[0].length]===')'?')':''),'').trim()}
+  // one lonely letter, or letters that are questions themselves, are sub-questions and not options
+  if(x.o.length===1||x.o.some(o=>/\?$/.test(o)))flat(x);
+  x.o=x.o.map(o=>{const st=/^\*|\*$/.test(o),t=o.replace(/^\*\s*|\s*\*$/g,'').trim();if(st)x.a=t;return t}).filter(Boolean).slice(0,9);
+  if(x.o.length){const l=x.a.replace(/[.)(׳']/g,'').trim();if(!x.o.includes(x.a))x.a=LET.test(l)&&x.o[idx(l)]||x.o.find(o=>o===x.a.replace(/^[א-טa-i][.)]\s*/i,''))||''}
+ }
+ return{list:out.filter(x=>x.q),before};
+}
+const flat=x=>{x.q+=x.o.map((o,i)=>`\n${letters[i]}. ${o}`).join('');x.o=[];x.a=''};
+let quiz={list:[],before:[]};
+const qdraw=()=>{const L=quiz.list;$('qprev').innerHTML=(quiz.before.length?`<p class="note">לא נכנס לשאלות: ${esc(quiz.before.join(' / '))}</p>`:'')+L.map((x,i)=>`<fieldset data-i="${i}"><legend>שאלה ${i+1}</legend><div class="pq">${M(x.q)}</div>${x.o.length?x.o.map((o,j)=>`<label class="pick"><input type="radio" name="pq${i}" value="${j}" ${o===x.a?'checked':''}><span>${letters[j]}. ${M(o)}</span></label>`).join('')+`<button data-a="flat">אלה סעיפים, לא תשובות</button>`:`<input class="pa" value="${esc(x.a)}" placeholder="תשובה לדף התשובות (לא חובה)" aria-label="תשובה לשאלה ${i+1}">`} <button data-a="drop">הסרה</button></fieldset>`).join('');
+ qcount()};
+const qcount=()=>{const L=quiz.list,m=L.filter(x=>x.o.length&&!x.a).length;$('qinfo').textContent=L.length?`${L.length===1?"זוהתה שאלה אחת":`זוהו ${L.length} שאלות`}.${m?` ב-${m} מהן עוד לא סומנה התשובה הנכונה.`:''}`:'';$('qadd').disabled=$('qnew').disabled=!L.length};
+$('qtext').oninput=()=>{quiz=parseQuiz($('qtext').value);qdraw()};
+$('qprev').onchange=e=>{const f=e.target.closest('fieldset');if(!f)return;const x=quiz.list[f.dataset.i];x.a=e.target.type==='radio'?x.o[e.target.value]:e.target.value.trim();qcount()};
+$('qprev').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('fieldset').dataset.i;b.dataset.a==='drop'?quiz.list.splice(i,1):flat(quiz.list[i]);qdraw()};
+const openQuiz=()=>{qdraw();$('quiz').showModal()};
+$('openQuiz').onclick=openQuiz;
+const isEven=L=>L.reduce((s,x)=>s+(x.p||0),0)===100&&Math.max(...L.map(x=>x.p))-Math.min(...L.map(x=>x.p))<2;
+function append(list){
+ remember();if(!S.paper)S.paper={a:[],b:null};
+ for(const v of['a','b']){const L=S.paper[v];if(!L)continue;const even=!L.length||isEven(L);L.push(...list.map(x=>({p:0,...x,o:x.o&&[...x.o]})));if(even)share({[v]:L})}
+ if(view==='key')view='a';render();store();
+}
+function useQuiz(fresh){
+ const t=$('qname').value.trim()||'השאלון שלי',L=quiz.list,list=L.map(x=>({k:'my:'+t,l:0,q:x.q,a:x.a,o:x.o.length?[...x.o]:null}));
+ if($('qkeep').checked)L.forEach(x=>{if(!S.mine.some(y=>y.t===t&&y.q===x.q))S.mine.push({t,q:x.q,a:x.a,w:x.o.filter(o=>o!==x.a),...(x.o.length?{o:[...x.o]}:{})})});
+ if(fresh){remember();S.paper={a:list,b:null};if(L.every(x=>x.p))list.forEach((x,i)=>x.p=L[i].p);else share(S.paper);view='a';if($('qname').value.trim()){S.form.title=t;$('title').value=t}render();store()}else append(list);
+ topics();$('quiz').close();$('qtext').value='';$('qname').value='';quiz={list:[],before:[]};toast(list.length===1?"נוספה שאלה אחת לדף":`נוספו ${list.length} שאלות לדף`);
+ $('paper').scrollIntoView({block:'start'});
+}
+$('qadd').onclick=()=>useQuiz(false);$('qnew').onclick=()=>useQuiz(true);
+const addOne=()=>{editing=-1;$('edith').textContent='שאלה חדשה';for(const i of['eq','ea','ew'])$(i).value='';$('eptsL').hidden=true;$('edit').returnValue='';$('edit').showModal()};
 
 // saved papers
 const slist=()=>$('slist').innerHTML=S.saved.length?S.saved.map((s,i)=>`<div class="item"><span>${esc(s.name)}<br><small>${esc(s.date)}, ${s.paper.a.length} שאלות</small></span><button data-i="${i}" data-a="open">פתיחה</button><button data-i="${i}" data-a="del">מחיקה</button></div>`).join(''):'<p>עוד לא נשמרו דפים. לחיצה על שמירה תוסיף לכאן את הדף הפתוח.</p>';
@@ -385,7 +470,7 @@ $('badd').onclick=()=>{
 $('blist').onclick=e=>{const b=e.target.closest('button');if(b&&confirm('למחוק את השאלה מהמאגר?')){S.mine.splice(+b.dataset.i,1);blist();topics();store()}};
 $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({mine:S.mine,saved:S.saved})],{type:'application/json'}));a.download='גיבוי-דפי-עבודה.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
- const d=JSON.parse(await f.text());if(!Array.isArray(d.mine)||!Array.isArray(d.saved)||!d.mine.every(x=>typeof x.t==='string'&&typeof x.q==='string'&&Array.isArray(x.w))||!d.saved.every(x=>x.form&&Array.isArray(x.paper?.a)))throw 0;
+ const d=JSON.parse(await f.text());if(!Array.isArray(d.mine)||!Array.isArray(d.saved)||!d.mine.every(x=>typeof x.t==='string'&&typeof x.q==='string'&&Array.isArray(x.w)&&(!x.o||Array.isArray(x.o)))||!d.saved.every(x=>x.form&&Array.isArray(x.paper?.a)))throw 0;
  const add=(to,from)=>{const h=new Set(to.map(x=>JSON.stringify(x)));from.forEach(x=>h.has(JSON.stringify(x))||to.push(x))};add(S.mine,d.mine);add(S.saved,d.saved);
  blist();topics();store();toast('הגיבוי נטען')}catch(x){toast('הקובץ אינו קובץ גיבוי תקין')}e.target.value=''};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
