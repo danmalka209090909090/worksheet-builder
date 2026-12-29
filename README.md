@@ -27,3 +27,5 @@
 https://danmalka209090909090.github.io/worksheet-builder/
 
 דף הבית הוא `index.html`. התלת־ממד משתמש ב-Three.js (רישיון MIT), בקובץ `assets/three.min.js`.
+
+הקריינות בסרטון ההסבר (`assets/film.mp4`) הופקה בקול ממוחשב של [Phonikud](https://huggingface.co/Phonikud/phonikud-tts-checkpoints), ברישיון CC BY-NC 4.0 לשימוש לימודי ומחקרי בלבד.
