@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>בדיקת מבחנים לפי מחוון</title>
-<meta name="claude:search" content="Hebrew exam grading helper for teachers. Pick a school subject, load a scoring rubric from a PDF, photos or text, upload a student's scanned test, and get suggested points with a reason for each question, which the teacher corrects and approves. Marigold desk with white cards. Also: test checker, rubric marker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -53,9 +52,21 @@ a{color:var(--acc)}
 <body>
 <header>
  <h1>בדיקת מבחנים לפי מחוון</h1>
- <p>Claude מציע ניקוד ונימוק לכל שאלה לפי המחוון. הציון נקבע רק אחרי שהמורה עוברת עליו.</p>
+ <p>Gemini מציע ניקוד ונימוק לכל שאלה לפי המחוון. הציון נקבע רק אחרי שהמורה עוברת עליו.</p>
+ <a href="index.html">לדף הבית</a>
 </header>
 <main>
+<section id="con">
+ <div class="row"><h2 style="margin:0;margin-inline-end:auto">חיבור ל-Gemini</h2><button id="unkey" hidden>ניתוק</button></div>
+ <p id="cstat" role="status" style="margin-top:10px"></p>
+ <div id="cform">
+  <p>עושים את זה פעם אחת בכל מחשב. צריך חשבון Google רגיל, בלי מנוי ובלי תשלום.</p>
+  <ol><li>פותחים את <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">דף המפתחות של Google</a> ומתחברים.</li><li>לוחצים על Create API key ומעתיקים את המפתח. אין צורך להוסיף כרטיס אשראי.</li><li>מדביקים אותו כאן.</li></ol>
+  <label>המפתח של Gemini<input id="gkey" type="password" autocomplete="off" dir="ltr" spellcheck="false"></label>
+  <button class="main" id="setkey">חיבור</button>
+  <p style="margin-top:12px">המפתח נשמר בדפדפן הזה בלבד. לא מחברים מחשב שתלמידים משתמשים בו.</p>
+ </div>
+</section>
 <section>
  <h2>העלאת מחוון של משרד החינוך</h2>
  <p>בוחרים מקצוע ומעלים את המחוון. כל מחוון מתאים רק למבחן שלו, ולמבחן שהמורה כתבה מעלים את המחוון שלה.</p>
@@ -77,6 +88,7 @@ a{color:var(--acc)}
 <section>
  <h2>המבחן של התלמיד</h2>
  <p>הסתירו את שם התלמיד לפני השליחה: הפס השחור מכסה את ראש העמוד, ואפשר לשנות את גובהו.</p>
+ <p><b>העמודים נשלחים ל-Google.</b> בגרסה החינמית Google רשאית להשתמש בהם לשיפור המוצרים שלה, ואנשים מטעמה עשויים לקרוא אותם. לכן אסור שיופיעו שם, טלפון או פרט אישי אחר.</p>
  <div class="two">
   <label>סימון לזיהוי, לא שם<input id="who" placeholder="למשל: 14"></label>
   <label>סריקה או תמונות של כל העמודים<input type="file" id="tfile" multiple accept="application/pdf,image/*"></label>
@@ -95,13 +107,13 @@ a{color:var(--acc)}
  <p class="msg" id="omsg" role="status"></p>
 </section>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="assets/pdf.min.js"></script>
+<script src="assets/pdf.worker.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='bodek-v1';let S={rubrics:[],cur:null};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
-let pages=[],res=null,ctl=null,sample=null,lim=null;
+let pages=[],res=null,ctl=null,gk='';try{gk=localStorage.getItem('gemini-key')||''}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const SUB=['חשבון','עברית','ספרות','אנגלית','מדע וטכנולוגיה','תנ״ך','היסטוריה','גאוגרפיה','מולדת ואזרחות','תרבות יהודית-ישראלית','ערבית','כישורי חיים','מחשבים ודיגיטל','מוזיקה','אמנות','חינוך גופני','זהירות בדרכים','אחר'];
 const RAMA='https://rama.gov.il/',LINKS={'חשבון':[['מחוון לכיתה ו׳, 2025','https://meyda.education.gov.il/files/Rama/mechvan-math-heb-6-2025.pdf'],['המבחן עצמו',RAMA+'assessments/math-heb-6-2025']],'אנגלית':[['מחוון לכיתה ו׳, 2025','https://meyda.education.gov.il/files/Rama/mechvan-eng-6-2025.pdf'],['המבחן עצמו',RAMA+'assessments/eng-heb-6-2025']],'עברית':[['מחוון לכיתה ד׳, 2025','https://meyda.education.gov.il/files/Rama/mechvan-lang-heb-4-2025.pdf'],['מבדק כתיבה לכיתה ו׳',RAMA+'tools/tnufa-writing-heb-6']],'מדע וטכנולוגיה':[['מבדק ומחוון לכיתה ו׳',RAMA+'tools/science-heb-6-2024']],'תנ״ך':[['מבדק ומחוון לכיתה ו׳, ממלכתי-דתי',RAMA+'assessments/tnufa-tanach-6-2026-mmd']]};
@@ -110,7 +122,31 @@ const links=()=>{const l=LINKS[$('rsub').value];$('links').innerHTML=(l?'באת�
 const cur=()=>S.rubrics.find(r=>r.id===S.cur);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?Math.max(0,n):0};
 const round=n=>+n.toFixed(2);
-const ERR={rate_limited:'הגעת למגבלת השימוש ב-Claude. נסו שוב מאוחר יותר.',not_granted:'כדי לבדוק צריך לאשר לדף להשתמש ב-Claude. רעננו את הדף ואשרו.',sampling_disabled:'Claude אינו זמין בחשבון הזה.',session_expired:'צריך להתחבר מחדש לחשבון Claude.',image_rejected:'אחת התמונות לא נקראה. נסו לצלם אותה שוב.',invalid_json:'התשובה לא התקבלה במלואה. נסו שוב.',refused:'Claude לא יכול לבדוק את החומר הזה.',cancelled:'הבדיקה נעצרה.'};
+const ERR={key:'המפתח של Gemini לא תקין או נמחק. לחצו על ניתוק והדביקו מפתח חדש.',denied:'Google חסמה את המפתח הזה. בדקו אותו בדף המפתחות, או צרו מפתח חדש.',quota:'נגמרה המכסה החינמית של Gemini לעכשיו. נסו שוב בעוד דקה, ואם זה חוזר, מחר.',down:'Gemini עמוס כרגע. נסו שוב בעוד כמה דקות.',net:'אין חיבור ל-Gemini. בדקו את האינטרנט ונסו שוב.',big:'הקבצים גדולים מדי. נסו פחות עמודים בכל פעם.',invalid_json:'התשובה לא התקבלה במלואה. נסו שוב.',refused:'Gemini לא יכול לבדוק את החומר הזה.',cancelled:'הבדיקה נעצרה.'};
+// free models that read images, best first; the next one is tried when a model is busy, gone or out of quota
+const API='https://generativelanguage.googleapis.com/v1beta/models/',MODELS=['gemini-helium','gemini-4-hydrogen','gemini-3.8-flash'];let used='';
+const why=async r=>{const t=await r.text().catch(()=>'');return r.status===429?'quota':/API_KEY_INVALID|API key not valid|API key expired/i.test(t)||r.status===401?'key':r.status===403?'denied':r.status===413?'big':r.status===404||r.status>=500?'down':'other'};
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(b)});
+async function ask(prompt,{images=[],signal}={}){
+ const parts=[{text:prompt}];for(const b of images)parts.push({inlineData:{mimeType:b.type,data:await b64(b)}});
+ const body=JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json'}});let last='down';
+ for(const m of MODELS){
+  let r;try{r=await fetch(API+m+':generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':gk},body,signal})}catch(e){throw{code:signal?.aborted?'cancelled':'net'}}
+  if(!r.ok){const c=await why(r);if(c==='quota'||c==='down'){if(last!=='quota')last=c;continue}throw{code:c}}
+  let d;try{d=await r.json()}catch(e){throw{code:signal?.aborted?'cancelled':'invalid_json'}}
+  const c=d.candidates?.[0],t=(c?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+  if(!t)throw{code:d.promptFeedback?.blockReason||/SAFETY|PROHIBITED|BLOCK/.test(c?.finishReason)?'refused':'invalid_json'};
+  try{const v=JSON.parse(t.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,''));used=m;return v}catch(e){throw{code:'invalid_json'}}
+ }
+ throw{code:last};
+}
+const con=()=>{$('cform').hidden=!!gk;$('unkey').hidden=!gk;$('cstat').textContent=gk?'מחובר. אפשר להעלות מחוון ומבחן.':''};
+$('setkey').onclick=async()=>{const k=$('gkey').value.trim(),s=$('cstat');if(!/^[\w.-]{20,}$/.test(k))return s.textContent='זה לא נראה כמו מפתח. העתיקו אותו שוב, בלי רווחים.';
+ s.textContent='בודק את המפתח...';$('setkey').disabled=true;
+ try{const r=await fetch(API+MODELS[0],{headers:{'x-goog-api-key':k}});const c=r.ok?'':await why(r);if(c&&c!=='down'&&c!=='quota')s.textContent=c==='other'?'משהו השתבש. נסו שוב.':c==='key'?'Google לא מכירה את המפתח הזה. העתיקו אותו שוב.':ERR[c];
+  else{gk=k;let ok=1;try{localStorage.setItem('gemini-key',k)}catch(e){ok=0}$('gkey').value='';con();if(!ok)s.textContent='מחובר, אבל הדפדפן לא מאפשר שמירה. בפעם הבאה תצטרכו להדביק שוב.'}
+ }catch(e){s.textContent=ERR.net}$('setkey').disabled=false};
+$('unkey').onclick=()=>{gk='';try{localStorage.removeItem('gemini-key')}catch(e){}con();$('cstat').textContent='המפתח נמחק מהדפדפן הזה.'};
 const fail=e=>ERR[e?.code]||(e?.he)||'משהו השתבש. נסו שוב.';
 
 // ---- files to page canvases ----
@@ -129,7 +165,7 @@ async function toPages(files){
 }
 const blob=(c,mask=0)=>new Promise(r=>{const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0);x.fillStyle='#000';x.fillRect(0,0,o.width,Math.ceil(o.height*mask/100));o.toBlob(r,'image/jpeg',.9)});
 const chunks=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o};
-function busy(on,btn){document.querySelectorAll('.stop').forEach(b=>b.hidden=!on||b.parentNode!==btn.parentNode);['readR','grade'].forEach(i=>$(i).disabled=on);ctl=on?new AbortController():null}
+function busy(on,btn){$('unkey').disabled=on;document.querySelectorAll('.stop').forEach(b=>b.hidden=!on||b.parentNode!==btn.parentNode);['readR','grade'].forEach(i=>$(i).disabled=on);ctl=on?new AbortController():null}
 document.querySelectorAll('.stop').forEach(b=>b.onclick=()=>ctl?.abort());
 
 // ---- rubric ----
@@ -163,14 +199,13 @@ ${text?'\nRUBRIC TEXT:\n'+text:''}`;
 $('readR').onclick=async()=>{
  const m=$('rmsg'),files=[...$('rfile').files],text=$('rtext').value.trim();
  if(!files.length&&!text)return m.textContent='צריך לבחור קובץ או להדביק טקסט.';
- if(!sample)return m.textContent='Claude אינו זמין בתצוגה הזאת. פתחו את הדף ב-claude.ai כשאתם מחוברים.';
- if(files.length&&!lim?.images)return m.textContent='אי אפשר לשלוח תמונות מכאן. הדביקו את המחוון כטקסט.';
+ if(!gk){m.textContent='קודם מחברים את Gemini, בראש הדף.';$('con').scrollIntoView({block:'start'});$('gkey').focus();return}
  busy(true,$('readR'));
  try{
   let raw=[];const ver=$('rver').value.trim();
-  if(files.length){m.textContent='פותח את הקבצים...';const cs=chunks(await toPages(files),Math.min(4,lim.images.maxCount));
-   for(let i=0;i<cs.length;i++){m.textContent=`קורא את המחוון, חלק ${i+1} מתוך ${cs.length}. זה יכול לקחת כמה דקות.`;const a=await sample.json(RP(text,ver,` (part ${i+1} of ${cs.length}; a question may continue from another part, return what is visible here)`),{images:await Promise.all(cs[i].map(c=>blob(c))),signal:ctl.signal});if(Array.isArray(a))raw.push(...a)}
-  }else{m.textContent='קורא את המחוון...';const a=await sample.json(RP(text,ver,''),{signal:ctl.signal});if(Array.isArray(a))raw=a}
+  if(files.length){m.textContent='פותח את הקבצים...';const cs=chunks(await toPages(files),4);
+   for(let i=0;i<cs.length;i++){m.textContent=`קורא את המחוון, חלק ${i+1} מתוך ${cs.length}. זה יכול לקחת כמה דקות.`;const a=await ask(RP(text,ver,` (part ${i+1} of ${cs.length}; a question may continue from another part, return what is visible here)`),{images:await Promise.all(cs[i].map(c=>blob(c))),signal:ctl.signal});if(Array.isArray(a))raw.push(...a)}
+  }else{m.textContent='קורא את המחוון...';const a=await ask(RP(text,ver,''),{signal:ctl.signal});if(Array.isArray(a))raw=a}
   const items=[];for(const q of raw){if(!q||q.n==null)continue;const n=String(q.n).trim(),old=items.find(x=>x.n===n);if(old){old.c+='\n'+String(q.c??'');old.max=Math.max(old.max,num(q.max))}else items.push({n,max:num(q.max),c:String(q.c??'')})}
   if(!items.length)throw{he:'לא נמצאו שאלות עם ניקוד בקובץ הזה.'};
   addRub($('rname').value.trim()||`${$('rsub').value}, ${new Date().toLocaleDateString('he-IL')}`,ver,items);$('rfile').value='';$('rtext').value='';
@@ -208,14 +243,13 @@ $('grade').onclick=async()=>{
  if(!r||!r.items.length)return m.textContent='קודם צריך מחוון. קראו אחד או בחרו מחוון שמור.';
  if(!pages.length)return m.textContent='צריך להעלות את עמודי המבחן.';
  if(new Set(r.items.map(q=>q.n)).size<r.items.length)return m.textContent='במחוון יש שתי שאלות עם אותו מספר. תקנו ונסו שוב.';
- if(!sample)return m.textContent='Claude אינו זמין בתצוגה הזאת. פתחו את הדף ב-claude.ai כשאתם מחוברים.';
- if(!lim?.images)return m.textContent='אי אפשר לשלוח תמונות מהתצוגה הזאת.';
+ if(!gk){m.textContent='קודם מחברים את Gemini, בראש הדף.';$('con').scrollIntoView({block:'start'});$('gkey').focus();return}
  busy(true,$('grade'));
  try{
-  const cs=chunks(pages,Math.min(6,lim.images.maxCount)),got={},fb=[];
+  const cs=chunks(pages,8),got={},fb=[];
   for(let i=0;i<cs.length;i++){
    m.textContent=`בודק${cs.length>1?`, חלק ${i+1} מתוך ${cs.length}`:''}. זה יכול לקחת כמה דקות.`;
-   const a=await sample.json(GP(r.items,cs.length>1?` (part ${i+1} of ${cs.length})`:'',r.sub),{images:await Promise.all(cs[i].map(p=>blob(p.c,p.m))),signal:ctl.signal,modelTier:'complex',cache:false});
+   const a=await ask(GP(r.items,cs.length>1?` (part ${i+1} of ${cs.length})`:'',r.sub),{images:await Promise.all(cs[i].map(p=>blob(p.c,p.m))),signal:ctl.signal});
    if(!a||!Array.isArray(a.items))throw{code:'invalid_json'};
    for(const x of a.items){if(!x||x.status==='missing')continue;(got[String(x.n).trim()]??=[]).push(x)}
    if(a.feedback)fb.push(String(a.feedback));
@@ -227,7 +261,7 @@ $('grade').onclick=async()=>{
    if(!isFinite(raw)||raw!==p)check+=' הניקוד שהוצע חרג מהמחוון.';if(ans.length>1)check+=' התשובה מופיעה ביותר מחלק אחד של המבחן.';
    const lv=[...q.c.matchAll(/(\d+(?:\.\d+)?)\s*נק/g)].map(z=>+z[1]);if(lv.length>1&&x.status!=='blank'&&!lv.includes(p))check+=' הניקוד אינו אחת הרמות במחוון.';
    return{n:q.n,max:q.max,p:x.status==='blank'?0:p,read:x.status==='blank'?'לא נכתבה תשובה':String(x.read||''),why:String(x.why||''),check:check.trim()}})};
-  drawO();m.textContent='הבדיקה מוכנה למטה.';$('out').scrollIntoView({block:'start'});
+  drawO();m.textContent=`הבדיקה מוכנה למטה.${used!==MODELS[0]?' המודל הראשי היה עמוס, אז הבדיקה נעשתה במודל חינמי אחר.':''}`;$('out').scrollIntoView({block:'start'});
  }catch(e){m.textContent=fail(e)}finally{busy(false,$('grade'))}
 };
 
@@ -247,9 +281,7 @@ $('copy').onclick=async()=>{const{s,t,c}=total(),x=[`${res.name}${res.who?', '+r
 $('next').onclick=()=>{pages=[];res=null;$('who').value='';drawP();drawO();$('tmsg').textContent='';$('omsg').textContent='';$('who').focus()};
 
 drawR();
-window.claude?.hot?.snapshot(()=>({res}));
-window.claude?.hot?.ready?.(d=>{if(d?.res){res=d.res;drawO()}});
-(async()=>{sample=await window.claude?.use?.('sample')||null;if(sample)lim=await sample.limits().catch(()=>null);if(!sample)$('rmsg').textContent='הבדיקה פועלת רק כשהדף פתוח ב-claude.ai בחשבון מחובר.'})();
+con();
 }
 </script>
 </body>
